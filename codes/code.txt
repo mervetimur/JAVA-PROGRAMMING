@@ -1,0 +1,1623 @@
+/*//klavyeden girilen sayı adedi kadar ad-soyad-no yazan prog
+
+Scanner k=new Scanner(System.in);
+    System.out.printf("ad:");
+    String ad=k.nextLine();
+    System.out.printf("soyad:");
+    String soyad=k.nextLine();
+    System.out.printf("no:");
+    int no=k.nextInt();
+    System.out.printf("ad-soyad ve no kaç kez yazılsın:");
+    int sayi=k.nextInt();
+    for(int i=0; i<sayi; i++){
+        System.out.println(ad+" "+soyad+" "+no);
+    }*/
+
+/*//2,4,8,16,32,... serisinin ilk 10 elemanının aritmetik ort bulan ve ekrana yazdıran kod
+
+int dizi[]={2,4,8,16,32,64,128,256,512,1024};
+double toplam=0.0;
+double ort=0.0;
+for(int i=0; i<dizi.length; i++){
+    toplam=toplam+dizi[i];
+    ort=toplam/10.0;
+}
+    System.out.println(ort);*/
+
+/*//klavyeden girilen 2 string içinde indisleri aynı olan eşit karaktere sahip olanları ekrana yazan kod
+//örn: kalemlik ve kelam, klm yazdırmalı
+
+Scanner k=new Scanner (System.in);
+
+    System.out.printf("lütfen bir string giriniz:");
+    String s1=k.nextLine();
+    System.out.printf("ikinci bi string daha gir:");
+    String s2=k.nextLine();
+    String ortak="";
+    
+    int i=0;
+    while(i<s1.length() && i<s2.length()){
+        if(s1.charAt(i)==s2.charAt(i)){
+            ortak=ortak+s1.charAt(i);
+        }
+        i++;
+    }
+    System.out.println(ortak);*/
+
+/*//ilk iki terimi 1 olan fib dizisinin ilk 10 terimini 1-1-2-3-5-8-13-21-34-55 formatında yazan java kod
+
+int n=10;
+int[] fibonacci=new int[n];
+fibonacci[0]=1;
+fibonacci[1]=1;
+
+for(int i=2; i<10; i++){
+    fibonacci[i]=fibonacci[i-1]+fibonacci[i-2];
+}
+for(int i=0; i<10; i++){
+    System.out.print(fibonacci[i]+"-");
+}*/
+
+//klavyeden 0 girilmediği sürece klavyeden girilen sayıların toplamını hesaplayan kod
+//0 girildiği an program sonlanacaktır
+
+/*Scanner k=new Scanner (System.in);
+int toplam=0;
+int sayi;
+
+//for döngüsüyle
+for(;;){
+    System.out.printf("sayı giriniz: ");
+    sayi=k.nextInt();
+    if(sayi==0){
+        break;
+    }
+    toplam=toplam+sayi;
+}
+    System.out.println(toplam);
+
+
+//while döngüsüyle
+/*while(true){
+    System.out.println("bir sayı giriniz: ");
+    sayi=k.nextInt();
+    if(sayi==0){
+            break;
+}
+    toplam=toplam+sayi;
+}
+    System.out.println(toplam);*/
+
+/*//klavyeden girilen stringler içinde ilk harfi a ve A olanları ekrana yazan
+//ilk karakteri q girildiği zaman programdan çıkan kod
+
+Scanner k=new Scanner (System.in);
+char a='a';
+char A='A';
+char q='q';
+for(;;){
+    System.out.println("string giriniz");
+    String s1=k.nextLine();
+    char ilkharf=s1.charAt(0);
+    if(ilkharf==q){
+        System.out.println("hayat bitti...");
+        break;
+    }if(ilkharf==a || ilkharf==A){
+        System.out.println("kurallara uygun: "+s1);
+    }
+}*/
+
+/*//klavyeden girilen 30 tamsayı içinde en büyüğünü, en küçüğünün ve bunların aritmetik ort bulup ekrana yazan kod
+
+Scanner k=new Scanner(System.in);
+int enb=0;
+int enk=0;
+boolean ilksayi=true;
+
+for(int i=0; i<3; i++){
+    System.out.println("bir sayı giriniz: ");
+    int sayi=k.nextInt();
+    if(ilksayi){
+        enb=sayi;
+        enk=sayi;
+        ilksayi=false;
+    }else{
+    if(sayi>enb){
+        enb=sayi;
+    }if(sayi<enk){
+        enk=sayi;
+    }
+}}
+double ort=(enb+enk)/3.0;
+    System.out.println("ort: "+ort);
+    System.out.println("enk: "+enk);
+System.out.println("enb: "+enb);*/
+
+/* //dışarıdan girilen 2 sayıyı yer değiştirip çıktı olarak veren kod
+   
+   int x=5;
+   int y=4;
+   int temp=x;
+   x=y;
+   y=temp;
+    System.out.println("hoooooppp");
+    System.out.println("x="+x+" y="+y);*/
+  
+  /*//dışarıdan girilecek n sayısı için 1 den n e kadar olan sayıların toplamının çıktıı
+  
+  Scanner k=new Scanner(System.in);
+    System.out.println("bi' sayı gir bakim, hadi");
+    int n=k.nextInt();
+    int toplam=0;
+    for(int i=1; i<=n; i++){
+        toplam+=i;
+    }
+    System.out.println("1'den "+n+"'e kadar olan sayıların toplamı:"+toplam);*/
+  
+/*//klavyeden girilen 2 sayıyı büyükten küçüğe doğru sıralama
+
+Scanner k=new Scanner(System.in);
+    System.out.println("ilk sayıyı gir");
+int x=k.nextInt();
+    System.out.println("ikinci sayıyı gir");
+int y=k.nextInt();
+if(x>y){
+    System.out.println("büyükten küçüğe sıralama:"+x+","+y);
+}else{
+    System.out.println("büyükten küçüğe sıralama:"+x+","+y);
+}*/
+
+/*//klavyeden girilen 5 adet sayının aritmetik ort alan kod
+
+Scanner k=new Scanner(System.in);
+int toplam=0;
+for(int i=1; i<=5; i++){
+    System.out.println(i+". sayıyı gir");
+    int sayi=k.nextInt();
+    toplam+=sayi;
+}
+double ort=toplam/5;
+    System.out.println("ort:"+ort);*/
+
+/*//klavyeden girilen sayının n. kuvvetini alan kod
+
+Scanner k=new Scanner(System.in);
+    System.out.println("taban ne olsun");
+    double taban=k.nextInt();
+    System.out.println("üs ne olsun, hadi çabuk");
+    double us=k.nextInt();
+    double sonuc=1;
+    for(int i=1; i<=us; i++){
+        sonuc*=taban;
+    }
+    System.out.println(taban+" sayısının"+us+" kuvveti:"+sonuc);*/
+
+/*//kullanıcının girdiği 4 sayının ort yaz
+
+Scanner k=new Scanner (System.in);
+int toplam=0;
+for(int i=0; i<4; i++){
+    System.out.println("sayı yolla");
+    int sayi=k.nextInt();
+    toplam=toplam+sayi;
+    }
+int ort=toplam/4;
+    System.out.println("ort:"+ort);*/
+
+/*//20 den 50 ye kadar sayıların toplamını bul
+
+int sayi=20;
+int toplam=0;
+for(int i=20; i<50; i++){
+toplam=toplam+sayi;
+sayi++;
+}
+    System.out.println("toplam:"+toplam);*/
+
+/*//klavyeden girilen 2 sayıdan en büyüğünü bulan alg
+
+Scanner k=new Scanner(System.in);
+    System.out.println("sayı yola");
+int x=k.nextInt();
+int y=k.nextInt();
+if(x>y){
+    int enb=x;
+    System.out.println("enb:"+enb);
+}else{
+    int enb=y;
+    System.out.println("enb:"+y);
+}*/
+
+/*//klavyeden girilen 3 sayıdan en büyğünü bulan kod
+
+Scanner k=new Scanner(System.in);
+    System.out.println("sayı yola hadiiiii");
+int x=k.nextInt();
+int y=k.nextInt();
+int z=k.nextInt();
+int enb=x;
+    System.out.println("enb:"+x);
+if(y>enb){
+    enb=y;
+    System.out.println("enb:"+y);
+}else if(z>enb){
+    enb=z;
+    System.out.println("enb:"+z);
+}*/
+
+/*//1 den 100 e kadar sayıların toplamı
+
+int toplam=0;
+for(int i=1; i<101; i++){
+    toplam=toplam+i;
+}
+    System.out.println("toplam:"+toplam);*/
+
+/*//iki tamsayıyı çarpma işlemi kullanmadan çarp
+
+Scanner k=new Scanner(System.in);
+    System.out.println("bi sayı patlat");
+    int a=k.nextInt();
+    System.out.println("ikinci sayiyi yolaaaa");
+    int b=k.nextInt();
+    int carpim=0;
+    while(b>0){
+        carpim=carpim+a;
+        b=b-1;
+    }
+    System.out.println("çarpım:"+carpim);*/
+
+/*//bir tamsayının faktöriyelini hesaplayan alg
+
+Scanner k=new Scanner (System.in);
+    System.out.println("sayııııııııı");
+    int sayi=k.nextInt();
+    int faktoriyel=1;
+    //while döngüsüyle yapmamız istenirse şöyle;
+    //while(sayi>0){
+    //faktoriyel=faktoriyel*sayi;
+    //sayi--;}
+    for(int i=1; i<=sayi; i++){
+    faktoriyel=faktoriyel*i;
+    }
+    System.out.println("faktoriyel:"+ faktoriyel);*/
+
+/*//iki tamsayıyı bölme işlemi kullanmadan böl
+
+Scanner k=new Scanner(System.in);
+    System.out.println("bölünen sayı lazım canim");
+    int bolunen=k.nextInt();
+    System.out.println("bölen bi tane daha canim");
+    int bolen=k.nextInt();
+    int bolum=0;
+    while(bolunen>=bolen){
+        bolunen-=bolen;
+        bolum++;
+    }
+    System.out.println("bölüm:"+bolum+"    kalan:"+bolunen);*/
+
+/*//100 sayıyı okuyup ort alan kod
+
+Scanner k=new Scanner(System.in);
+    System.out.println("2 sayı gir");
+int toplam=0;
+for(int i=0; i<100; i++){
+    int sayi=k.nextInt();
+  toplam=toplam+sayi;  
+}
+int ort=toplam/100;
+    System.out.println("ort:"+ort);*/
+
+/*//klavyeden girilen iki string içinde indisleri aynı olanları ekrana yazdır, örn kalem ve kelam. çıktı: klm
+
+Scanner scanner = new Scanner(System.in);
+
+        // Kullanıcıdan iki string alın
+        System.out.println("Birinci kelimeyi girin:");
+        String str1 = scanner.nextLine();
+        System.out.println("İkinci kelimeyi girin:");
+        String str2 = scanner.nextLine();
+
+        // En kısa string'in uzunluğunu bul
+        int minLength = Math.min(str1.length(), str2.length());
+
+        // Karakterleri kontrol et ve eşit olanları yazdır
+        System.out.print("Eşit karakterler: ");
+        for (int i = 0; i < minLength; i++) {
+            if (str1.charAt(i) == str2.charAt(i)) {
+                System.out.print(str1.charAt(i));
+            }
+        }*/
+
+/*//1000 ve 2000 arasında klavyeden girilen bir sayının basamak değerlerinin ortalamasını ekrana ayzdıran kod.
+//örnek çıktı: girilen sayı=1044, sayının bsmk değerleri ortalaması=2.25
+ Scanner scanner = new Scanner(System.in);
+
+        // Kullanıcıdan bir sayı alın
+        System.out.println("Bir sayı girin (1000 ile 2000 arasında):");
+        int sayi = scanner.nextInt();
+
+        // Basamak değerlerinin toplamını ve basamak sayısını hesapla
+        int toplam = 0;
+        int basamakSayisi = 0;
+
+        // Sayıyı 0'a bölene kadar basamakları ayrıştır
+        while (sayi > 0) {
+            int basamak = sayi % 10; // Son basamağı al
+            toplam += basamak; // Toplama ekle
+            sayi /= 10; // Son basamağı çıkar
+            basamakSayisi++; // Basamak sayısını artır
+        }
+
+        // Basamak değerlerinin ortalamasını hesapla
+        double ortalama = (double) toplam / basamakSayisi;
+
+        // Sonuçları ekrana yazdır
+        System.out.printf("Basamak değerlerinin ortalaması: "+ ortalama);*/
+   
+/*//2,4,8,16,32,.... serisinin ilk 10 elemanının aritmetik ortalamasını bulan ve ekrana yazdıran java
+int n = 10; // İlk 10 elemanı hesaplayacağız
+        int toplam = 0; // Elemanların toplamını saklayacak değişken
+        int us = 2; // İlk eleman 2^0 = 1 olarak başlar
+
+        // İlk 10 elemanı hesapla ve topla
+        for (int i = 0; i <n; i++) {
+            toplam =toplam+us; // Elemanı toplam değişkenine ekle
+            us=us*2; // Sonraki elemanı hesapla (2'nin kuvvetlerini)
+        }
+        
+        // Aritmetik ortalamayı hesapla
+        double ortalama = (double) toplam / n;
+        
+        // Sonucu ekrana yazdır
+        System.out.println("Serinin ilk 10 elemanının aritmetik ortalaması: " + ortalama);*/
+
+/*//öklit alg kodunu yaz
+
+Scanner k=new Scanner(System.in);
+    System.out.println("2 sayı gir");
+    int a=k.nextInt();
+    int b=k.nextInt();
+    while(a!=b){
+    if(a>b){
+        a=a-b;
+    }else{
+        b=b-a;
+    }
+        System.out.println(a);
+}*/
+
+/*//girilen n elemandan negatif ve pozitif elemanların ayrı ayrı ortalamasını bul
+ Scanner scanner = new Scanner(System.in);
+        
+        System.out.print("Kaç sayı gireceksiniz? ");
+        int N = scanner.nextInt();
+        
+        int pozitifToplam = 0, pozitifSayac = 0;
+        int negatifToplam = 0, negatifSayac = 0;
+        
+        for (int i = 0; i < N; i++) {
+            System.out.print((i + 1) + ". sayıyı girin: ");
+            int sayi = scanner.nextInt();
+            
+            if (sayi > 0) {
+                pozitifToplam += sayi;
+                pozitifSayac++;
+            } else if (sayi < 0) {
+                negatifToplam += sayi;
+                negatifSayac++;
+            }
+        } 
+        double pozitifOrtalama = pozitifSayac > 0 ? (double) pozitifToplam / pozitifSayac : 0;
+        double negatifOrtalama = negatifSayac > 0 ? (double) negatifToplam / negatifSayac : 0;
+        
+        if (pozitifSayac > 0) {
+            System.out.println("Pozitif sayıların ortalaması: " + pozitifOrtalama);
+        } else {
+            System.out.println("Pozitif sayı girilmedi.");
+        }
+        if (negatifSayac > 0) {
+            System.out.println("Negatif sayıların ortalaması: " + negatifOrtalama);
+        } else {
+            System.out.println("Negatif sayı girilmedi.");
+        }*/
+
+/*//mevcut yıldan doğum yılını çıkararak kabaca yaş hesabı yapılıyor. 18=reşit yaş 
+//doğum yılı girilen kişinin reşit olup olmadığını bulan ko
+
+Scanner k=new Scanner(System.in);
+    //System.out.println("hangi yıldayız?");
+    //int yil=k.nextInt();
+    int yil=2024; //mevcut yılı bu şekilde direkt kendimiz de belirtebiliriz ya da yukarıdaki yorum satırı gibi elle de istediğimiz yılı girebiliriz
+    System.out.println("doğum yılınızı girin lütfen");
+    int dogumyili=k.nextInt();
+    int yas=yil-dogumyili;
+    System.out.println("yaşınız:"+yas);
+    if(yas>18){
+        System.out.println("reşitsiniz");
+    }else{
+        System.out.println("reşit değilsiniz");
+    }*/
+
+/*//90-100=aa 80-90=ba 75-80=bb 70-75=cb 60-70=cc 50-60=dc 0-50=ff 
+//0-100 aralığında girilen notun harf notu karşılığını hesaplayan kod
+
+Scanner k=new Scanner(System.in);
+    System.out.println("notunu gir bakim");
+    int not=k.nextInt();
+    if(not>=90){
+        System.out.println("aa"); 
+    }else if(not>=80){
+        System.out.println("ba");
+    }else if(not>=75){
+        System.out.println("bb");
+    }else if(not>=70){
+        System.out.println("cb");
+    }else if(not>=60){
+        System.out.println("cc");
+    }else if(not>=50){
+        System.out.println("dc");
+    }else{
+        System.out.println("ff");
+    }*/
+
+/*//yarıyıl sonu sınav=0.4*v+0.6*f yss>=50+final>=50+devamsızlık<=4==başarılı
+
+Scanner k=new Scanner(System.in);
+    System.out.println("vize notunuzu giriniz:");
+    int vizenot=k.nextInt();
+    int vizen=vizenot*40/100;
+    System.out.println("final notunuzu giriniz:");
+    int finalnot=k.nextInt();
+    int finalin=finalnot*60/100;
+    System.out.println("devamsızlığınızı giriniz:");
+    int devam=k.nextInt();
+    int yss=vizen+finalin;
+    System.out.println("yss:"+yss);
+    if(yss>=50 & devam<=4){
+        System.out.println("tebrikler, başardın!");
+    }else{
+        System.out.println("seneye görüşürüz..");
+    }*/
+
+/*//mağazada %10 indirimli fiyata %10 indirim daha uygulanıyor. indirimsiz fiyatı giriş fiyatı alınıyor.
+//ürün fiyatına göre indirim tutarını hesaplayan ve uygulanan toplam indirimin 20 tl ve üstü olduğunu bulan kod
+
+Scanner k=new Scanner (System.in);
+    System.out.println("ürünün giriş fiyatını giriniz:");
+int giris=k.nextInt();
+int indfiyat=giris*90/100;
+int sonfiyat=indfiyat*90/100;
+int indirim=giris-sonfiyat;
+if(indirim>=20){
+    System.out.println("uygulanan toplam indirim miktarı:"+indirim);
+}else{
+    System.out.println("uygulanan toplam indirim miktarı 20 TL altıdır.");
+}*/
+
+/*//online sitede kargo 30 tl. ürün 150 tl ve üstü olan sepetler için kargo ücreti alınmıyor.
+//sepet toplamı=>250 ise %10 indirim uygulanıyor. sepet tutarı bilinen müşterinin kargo dahil ödemesi gereken ücret
+
+int kargo=30;
+Scanner k=new Scanner (System.in);
+    System.out.println("sepet tutarınızı giriniz:");
+int sepet=k.nextInt();
+int toplam=0;
+if(sepet>=250){
+    sepet=sepet*90/100;
+    toplam=sepet;
+    System.out.println("%10 indirimli sepet tutarınız:"+toplam);
+}else if (sepet>=150){
+        toplam=sepet;
+        System.out.println("ödemeniz gereken toplam tutar:"+toplam);
+    }else{
+    toplam=sepet+kargo;
+    System.out.println("ödemeniz gereken toplam tutar:"+toplam);
+}*/
+
+/*//int kafede masa açılış ücreti=20 tl. 30-60 dk için her 5 dk 2 tl ücret farkı yansıyor.
+//60-120 dk her 5 dk da 1 tl, 120 dk dan sonra her 10 dk da 1 tl ücret farkı.
+//33 dk için: [0-30] dk 20 TL + [30-35] arası 2 TL - toplam 22 TL
+//39 dk için: [0-30] dk 20 TL + [30-40] arası 2x2TL- toplam 24 TL
+//63 dk için: [0-30] dk 20 TL + [30-60] arası 6x2TL + [60-65] arası 1x1 TL – toplam 33 TL
+//135 için : [0-30] dk 20 TL + [30-60] arası 6x2 TL + [60-120] arası 12x1 + [120-135] arası 2x1 – toplam: 46 TL
+
+Scanner k=new Scanner(System.in);
+int acilis=20;
+    System.out.println("geçirdiğiniz süre:");
+    int sure=k.nextInt();
+    int toplam=0;
+    int surebolu; //surebolu mesela 60 dk da her 5 dk için 2 tl ücret verilecekse; 60/5=12*2=24 tl+acilis=44
+    if(sure<=30){
+        toplam=acilis;
+        System.out.println("ödemeniz gereken tutar:"+toplam);
+    }else if(sure<=60){
+        surebolu=sure/5;
+        toplam=surebolu*2+acilis;
+        System.out.println("ödemeniz gereken tutar:"+toplam);
+    }else if(sure<=120){
+        surebolu=sure/5;
+        toplam=surebolu*1+acilis;
+        System.out.println("ödemeniz gereken tutar:"+toplam);
+    }else if(sure>=120){
+        surebolu=sure/10;
+        toplam=surebolu*1+acilis;
+        System.out.println("ödemeniz gerekn tutar:"+toplam);
+    }*/
+
+/*String mesaj="       bUgün haVa haRikA      ";
+      System.out.println(mesaj);
+      System.out.println(mesaj.replace(' ', '-'));//karakterler arasındaki boşluklara kısa çizgi koydu
+      System.out.println(mesaj);
+      //System.out.println(mesaj.substring(3));//değerini verdiğimiz indexe kadar kes
+      System.out.println(mesaj.substring(3, 7));//3 ve 7. index arasındakileri al
+      
+      for(String kelime: mesaj.split(" ")){//split=parçalamak, cümleyi kelimelerine ayırıp parça parça yazar
+          System.out.println(kelime);
+      }
+      System.out.println(mesaj.toLowerCase());//kelimeleri küçük harflaerle yaz
+      System.out.println(mesaj.toUpperCase());//büyük harf
+      System.out.println(mesaj.trim());//bastaki ve sondaki boşlukları atar*/
+
+package deneyfoyu3;
+import java.text.DecimalFormat;
+import java.util.Scanner;
+public class deneyfoyu3 {
+public static void main(String[] args) {
+    Scanner k=new Scanner (System.in);
+    /*int a;
+    System.out.println("bir tamsayı giriniz: ");
+    a=k.nextInt();
+    if(a>23)
+        System.out.println(a+" sayısı 23'ten büyüktür");
+    else
+        System.out.println(a+" sayısı 23'ten küçüktür");*/
+    
+    /*String s1,s2;
+    System.out.println("iki string girin:");
+    s1=k.nextLine();
+    s2=k.nextLine();
+    if(s1.equals(s2))
+        System.out.println("girdiğiniz stringler eşit");
+        else
+        System.out.println("girdiğiniz stringler eşit değil");*/
+    
+    /*char not;
+    int puan;
+    System.out.println("notu girin: ");
+    puan=k.nextInt();
+    if(puan>=90)
+        not='A';
+    else if(puan>=80)
+        not='B';
+    else if(puan>=70)
+        not='C'
+    else if(puan>=60)
+        not='D';
+    else
+        not='F';
+    System.out.println("puanınız: "+puan);
+    System.out.println("harf notunuz: "+not);*/
+    
+    /*int x=10, y=10, z=0;
+    char a=65, b=66;
+    if(x==y) z=-10;
+    if(x>z) a='C';
+    if(!(x>z)) b='D';
+    if(b<=a) a=67;
+    if(x!=y) y=x/2;
+    System.out.printf("x=%d y=%d z=%d\n",x,y,z);
+    System.out.printf("a=%c b=%c\n",a,b);*/
+    
+    /*int x=1, y=2, z=3;
+    if(x==y) z=5;
+    if(x>z) {y=4; z=10;}
+    if(x!=z) x=7;
+    if(x==y) y=9;
+    System.out.println("x="+x+" y="+y+" z="+z);*/
+    
+    /*int x,y,z;
+    x=y=z=63;
+    if((x==y)&&(z==63)) x=27;
+    if((x<y)&&(y>=z)) {y=56; z=54;}
+    if((x==z)||(x<y)||(y==z)) z=27;
+    if((x==z)&&(x<y)||(y==z)) z=9;
+    System.out.println("x="+x+" y="+y+" z="+z);*/
+    
+    /*char kar;
+    System.out.println("bir karakter giriniz");
+    kar=k.nextLine().charAt(0);
+    switch (kar){
+        case 'A':
+        case 'B':
+        case 'C':
+            System.out.println("karakter A/B/C den biridir");
+            break;
+        case '1':
+        case '2':
+        case '3':
+            System.out.println("karakter 1/2/3 ten biridir");
+            break;
+        default:
+            System.out.println("bilmiyorum");
+    }*/
+    
+    /*Bilgisayara negatif olmayan bir sayı girildiğinde bu sayının
+karekökünü hesaplayan, negatif bir sayı girildiğinde ise kullanıcıyı uyaran bir
+Java programı yazınız.
+            
+    double sayi;
+    System.out.println("karekökünü bulmak için bir sayı giriniz:");
+    sayi=k.nextDouble();
+    if(sayi<0)
+        System.out.println("olmadı, pozitif sayı girmeliydin");
+    else
+        System.out.println(sayi+" karekökü:"+Math.sqrt(sayi));*/
+    
+    /*Bir şirkette çalışan elemanın alacağı günlük ücret sattığı ürün miktarına göre
+belirlenmektedir.
+Günlük satış miktarı 30’dan az ise, 300 TL’lik sabit ücrete satılan ürün başına
+50 TL’lik prim eklenerek günlük ücret belirlenecektir.
+Günlük satış miktarı 30 ya da daha fazla ise bu durumda günlük sabit ücret
+400 TL alınarak satılan ürün başına da ilk 30 ürün için 50 TL, 30’u aşan kısım
+için de 60 TL prim verilerek günlük ücret belirlenecektir.
+Bir satıcının günlük satış miktarı bilgisayara girildiğinde satıcının alacağı günlük
+ücreti hesaplayan bir Java programı yazınız.
+    
+    double satis, ucret;
+    DecimalFormat nf=new DecimalFormat("###,###.0");
+    System.out.println("günlük kaç ürün satıyorsunuz?");
+    satis=k.nextDouble();
+    if(satis<30){
+        ucret=300.0 + satis*50.0;
+    }
+    else{
+        ucret=400.0 + 30.0*50.0 + (satis-30)*60.0;
+    }
+    System.out.println("buna göre günlük ücretiniz: "+nf.format(ucret)+" TL");*/
+    
+    /*Bilgisayara ayrı ayrı 3 tam sayı girdiğinizde, bunların en küçüğünü
+bulan ve yazdıran bir Java programını, iç içe if deyimlerini kullanarak yazınız.*/
+    
+    int a,b,c;
+    int enk;
+    System.out.println("birinci sayıyı giriniz:");
+    a=k.nextInt();
+    System.out.println("ikinci sayıyı giriniz:");
+    b=k.nextInt();
+    System.out.println("üçüncü sayıyı giriniz:");
+    c=k.nextInt();
+    if(a<b){
+        if(a<c){
+            enk=a;
+        }else{
+            enk=c;
+        }} else if(b<c){
+               enk=b;
+                }else{
+            enk=c;
+    }System.out.println("en küçük sayı:"+enk);
+}}
+
+
+int sayi = 636, basamak, yeniSayi = 0;
+        int temp = sayi;
+
+        while (temp > 0) {
+            basamak = temp % 10;
+            temp /= 10;
+            yeniSayi = yeniSayi * 10 + basamak;
+        }
+
+        if (sayi == yeniSayi) {
+            System.out.println("Palindrom");
+        } else {
+            System.out.println("Palindrom degil");
+        }
+
+/string dizisi tanımlayarak, dizideki en uzun ve en kısa kelimeyi ekrana yazan kod
+
+/*String[] kelimeler={"Java","Python","C#", "Javascript", "Ruby"}; //string dizi tanımlama
+String enUzun=kelimeler[0]; //en uzun ve en kısa kelimeyi bulma
+String enKisa=kelimeler[0];
+String deger;
+for(int i=0;i<kelimeler.length;i++){
+    deger=kelimeler[i];
+    if(deger.length()>enUzun.length()){
+        enUzun=deger;}
+    if(deger.length()<enKisa.length()){
+        enKisa=deger;
+    }
+}
+    System.out.println("en uzun kelime: "+enUzun);
+    System.out.println("en kısa kelime: "+enKisa);*/
+
+//klavyeden girilen 4 bsmkl sayının hanelerindeki en büyük sayıyı bulan, yazan kod
+
+/*Scanner k=new Scanner (System.in);
+    System.out.println("bir sayı patlat");
+    int sayi=k.nextInt();
+    int enb;
+    if(sayi>=1000 && sayi<10000){
+        enb=sayi%10;
+        sayi/=10;
+        while(sayi!=0){
+            if(sayi%10>enb)
+                enb=sayi%10;
+            sayi/=10;
+        }
+    System.out.println("en büyük deger: "+enb);}*/
+
+ /*System.out.println("program başlioooooo");
+int a=0;
+try{
+    a=2/0;
+}catch (ArithmeticException e){
+    System.out.println(e.getMessage());
+}
+//a=2/0; //try-cashe den önceki kod bloğunda yeri burasıydı
+    System.out.println("program bittiiiiiiiii");*/
+    
+    /*double t=0.0, c=1.0; //çarpımların toplamı
+    for(double k=1.0; k<=2; k++){
+        for(double m=3; m<=5; m++){
+            t=t+(k+m*3)/m;
+        }c=c*t;
+        t=0;
+    }System.out.println(c);*/
+    
+    /*int a=0, b1=1, b2=1;//çarpımların toplamının çarpımı
+    for(int k=1; k<=2; k++){
+        for(int m=2; m<=3; m++){
+            for(int n=1; n<=2; n++){
+                b1=b1*(k+m+n);
+            }a=a+b1;
+        }b2=b2*a;
+    a=0;}
+    System.out.println(b2);*/
+    
+    /*//n üzeri m değerini hesaplayan java kodu
+    int n,m,toplam=1;
+    Scanner k=new Scanner(System.in);
+    System.out.println("taban sayısını gir bakim");
+    n=k.nextInt();
+    System.out.println("şimdi de üssü gir bakim");
+    m=k.nextInt();
+    for(int i=1;i<=m;i++){
+        toplam*=n;
+    }System.out.println(n+" üssü "+m+" = "+toplam);
+    System.out.println("helal len sana yusufi\n:) ");*/
+    
+    //tanımlı bir cümlede geçen sesli harflerin (ing karakter) sayısını bulan kod
+    /*int sayac=0;
+    String cumle="merve timur";
+    for(int i=0;i<cumle.length();i++){
+        char a=cumle.charAt(i);
+        if(a=='a'|a=='e'|a=='i'|a=='u')
+            sayac++;
+            }
+    System.out.println(cumle+" cümlesinde "+sayac+" tane sesli harf varmıışşş");*/
+    
+    /*int satir;
+    Scanner k=new Scanner (System.in);
+    System.out.println("satır sayısını belirle çabuk");
+    satir=k.nextInt();
+    int sayi=1;
+    for(int i=1;i<=satir;i++){
+        for(int j=1;j<=i;j++){
+            System.out.print(sayi+"");
+            sayi++;
+        }System.out.println();}*/
+
+    //1-10 arası alınan 5 rastgele sayının en büyüğünü ekrana yazan kod
+    
+   /*int enb = 0; //hoca -1 den başlatmış ama neden??
+   Random rastgele=new Random();
+   for(int i=1;i<=5;i++){
+       int sayi=rastgele.nextInt(10)+1;
+       System.out.print(sayi+"");
+       if(sayi>enb)
+           enb=sayi;
+   }System.out.println("");
+    System.out.println("1-10 arası rastgele aldığımız sayılan en büyüğüsüüüüüü "+enb+"!! tebrik ederiizz! bizden bir mandal takımı kazandınııızz..");*/
+
+//Klavyeden girilen bir tamsayıya kadar olan asal sayıları ekranda gösteren Java kodunu yazınız?
+
+/*Scanner k=new Scanner (System.in);
+int n,bolensay=0;
+    System.out.println("bir tamsayı yollaaaa: ");
+    n=k.nextInt();
+    for(int i=2;i<=n;i++){
+        for(int j=2;j<i;j++){
+            if(i%j==0){
+                bolensay++;
+            }
+        }if(bolensay==0)
+            System.out.print(i+", ");
+        bolensay=0;
+    }System.out.println("sayıları "+n+" sayısına kadar olan asallardır. tebrix!");*/
+
+//Klavyeden girilen küçük harfli bir cümlenin içerisinde bulunan sessiz harflerin sayısını bulan java kodunu yazınız (Not
+//İngilizce karakterler içeren)?
+
+/*Scanner k=new Scanner (System.in);
+    System.out.println("bir cümle karala çabuk");
+    String cumle=k.nextLine();
+    int sayac=0;
+    for(int i=0;i<cumle.length();i++){ //i<=cümle old. hata veriyor
+        char a=cumle.charAt(i);
+        if (a != ' ' && a != 'a' && a != 'e' && a != 'i' && a != 'o' && a != 'u'){
+            sayac++;
+        }}System.out.println(cumle+" içerisinde "+sayac+" kadar sessiz harf bulunur");*/
+
+
+/*Satir sayisi giriniz : 5
+1
+3 5
+7 9 11
+13 15 17 19
+21 23 25 27 29
+İfadesini ekrana yazan Java kodunu yazınız?*/
+
+/*int satir;
+Scanner k=new Scanner(System.in);
+    System.out.println("satır sayısı patlat");
+    satir=k.nextInt();
+    int sayi=1;
+    for(int i=1;i<=satir;i++){
+        for(int j=1;j<=i;j++){
+            System.out.print(sayi+"");
+            sayi=sayi+2;
+        }System.out.println();
+    }*/
+
+//1-10 arasında 10 üretilinceye kadar rastgele üretilen sayıları ve bu sayıların en büyüğünü ekrana yazan Java kodunu
+
+/*int enb=1;
+Random rastgele=new Random();
+for(;;){
+    int sayi=rastgele.nextInt(10)+1; //random 0 ile 10 arası üretir. +1 ile 1-10 dahil edilir
+    System.out.print(sayi+"");
+    if(sayi==10)
+        break;
+    else
+        if(sayi>enb)
+            enb=sayi;
+        
+    }System.out.println("");
+    System.out.println("1-10 arası rastgele üretilen sayıların en büyüğüü: "+enb);*/
+
+package son;
+
+import java.util.Random;
+import java.util.Scanner;
+
+public class Son {
+public static void main(String[] args) {
+    Scanner k= new Scanner (System.in);
+    
+    /*//String içerisinde yer alan küçük harf ve büyük harf sayısını hesaplayınız. Küçük harfleri yeni bir stringe ekleyiniz.
+    String cumle="AJHKFHjdhkfjHSbsAB";
+String yeni="";
+int buyukharf=0, kucukharf=0;
+
+for(int i=0; i <cumle.length(); i++){
+    char t=cumle.charAt(i);
+    if(t>='A' && t<='Z'){
+        buyukharf++;
+    }else if(t>='a' && t<='z'){
+        kucukharf++;
+        yeni+=t;   
+    }
+}
+    System.out.println(yeni);
+    System.out.println(buyukharf+", "+kucukharf+" "); */
+    
+    
+    /*int toplam=0;
+    int sayi=2;
+    
+    for(int i=1; i<=10; i++){
+        toplam+=sayi;
+        sayi*=2;
+    }
+    double ort=(double)toplam/10;
+    System.out.println(ort+" ");*/
+    
+    
+    /*System.out.println("lütfen iki string giriniz: ");
+    String s1=k.nextLine();
+    String s2=k.nextLine();
+    
+    String ortak=" ";
+    
+    int minLength=Math.min(s1.length(), s2.length());
+    
+    for(int i=0; i<minLength; i++){
+        if(s1.charAt(i)==s2.charAt(i)){
+            ortak+=s1.charAt(i);
+        }
+    }
+    System.out.println(ortak+" ");*/
+    
+    
+    /*System.out.println("lütfen 1000-2000 aralığında bir sayı giriniz: ");
+    int sayi=k.nextInt();
+    int toplam=0;
+    int basamakSayisi=0;
+    
+    for(int i=1000; i<2000; i++)
+        while(sayi>0){
+            toplam+=sayi%10;
+            sayi/=10;
+            basamakSayisi++;
+        }
+        double ort=(double) toplam/(double) basamakSayisi;
+        System.out.println("basamakların ort: "+ort);*/
+    
+    
+    
+    /*Random r=new Random();
+    int rSayi=10+r.nextInt(9990);
+    int toplam=0;
+    int temp=rSayi;
+    while(temp>0){
+        toplam+=temp%10;
+        temp=temp/10;
+    }
+    System.out.println(rSayi+" basamak değerleri toplamı: "+toplam);*/
+    
+
+/*//yaz okulu vize soru1
+    System.out.println("kargo gramını giriniz: ");
+    int gram=k.nextInt();
+    int fiyat;
+    
+    if(100>gram){
+        fiyat=200;
+        System.out.println(fiyat);
+    }else if(1000>gram){
+        fiyat=((gram-100)/5)+200;
+        System.out.println(fiyat);
+    }else {
+        fiyat=((gram-1000)/10)+250;
+        System.out.println("odenecek tutar: "+fiyat);
+    }*/
+    
+    
+    
+    /*System.out.println("iki sayıyı giriniz: ");
+    int ilk=k.nextInt();
+    int son=k.nextInt();
+    boolean aralarindaAsal=true;
+    System.out.println("ortak bölenler: ");
+    for(int i=2; i<=ilk; i++){
+        if((ilk%i==0) && (son%i==0)){
+        System.out.println(i+" ");
+        aralarindaAsal=false;
+    }}
+    if(aralarindaAsal)
+        System.out.println("yok aralarında asaldır");
+    else
+        System.out.println("aralarında asal değildir");*/
+    
+    /*//kullanıcından aldığı 2 sayının aralığında istenen sayının (bölen) katlarını bulan pr
+    System.out.println("sayı aralığını giriniz: ");
+    int ilk=k.nextInt();
+    int son=k.nextInt();
+    System.out.println("bolen sayıyı gir: ");
+    int bolen=k.nextInt();
+    System.out.println("bolunenler: ");
+    int toplam=0;
+    for (int i = ilk; i <=son; i++) {
+        if(i%bolen==0){
+            System.out.println(i+" ");
+            toplam+=i;
+        }
+    }
+    System.out.println("toplam: "+toplam);*/
+    
+    
+    //faktöriyel
+    /*int sonuc=1;
+    System.out.println("n değerini giriniz");
+    int n=k.nextInt();
+    for (int i = 1; i <=n; i++) {
+        sonuc=sonuc*i;
+    }
+    System.out.println("sonuç: "+sonuc);*/
+    
+    /*String name="bilgisayar mühendisliği";
+    for (int i = 0; i < name.length(); i++) {
+      System.out.println(name.charAt(i));  
+    }*/
+    
+    
+    /*System.out.println("bir string giriniz pls");
+    String s;
+    s=k.nextLine();
+    System.out.println("kaç karakter ayrulsun istersun");
+    int ayir=k.nextInt();
+    for (int i = 0; i < s.length()-ayir; i++) {
+        System.out.println(s.substring(i, i+ayir));
+    }*/
+    
+    /*char kar;
+    System.out.println("bir karakter giriniz");
+    kar=k.nextLine().charAt(0);
+    switch(kar){
+        case 'A':
+        case 'B':
+        case 'C':
+            System.out.println("karakter A/B/C'den biridir");
+            break;
+        case '1':
+        case '2':
+        case '3':
+            System.out.println("karakter 1/2/3'ten biridir");
+            break;
+        default:
+            System.out.println("bilmiyorum");
+    }*/
+    
+    /*int x,y,z;
+    x=y=z=63;
+    if(x==y && z==63){
+        x=27;
+    }if(x<y && y>=z){
+        y=56; z=54;
+    }if(x==z || x<y || y==z){
+        z=27;
+    }if(x==z && x<y || y==z){
+        z=9;
+    }
+    System.out.println("x="+x+" y="+y+" z="+z);*/
+    
+    /*int x=1, y=2, z=3;
+    if(x==y) z=5;
+    if(x>z){
+        y=4; z=10;
+    }if(x!=z) x=7;
+    if(x==y) y=9;
+    System.out.println("x="+x+" y="+y+" z="+z);*/
+    
+    /*int x=10, y=10, z=0;
+    char a=5, b=66;
+    if(x==y) z=10;
+    if(x>z) a='C';
+    if(!(x>z)) b='D';
+    if(b<=a) a=67;
+    if(x!=y) y=x/2;
+    System.out.printf("x=%d y=%d z=%d\n",x,y,z);
+    System.out.printf("a=%c b=%c \n",a,b);*/
+    
+    /*char not;
+    int puan;
+    System.out.println("notu gir hoca");
+    puan=k.nextInt();
+    if(puan>=80){
+        not='A';
+    }else if(puan>=60){
+        not='B';
+    }else if(puan>=50){
+        not='C';
+    }else if(puan>=49){
+        not='D';
+    }else
+        not='F';
+    System.out.println("puan ne: "+puan);
+    System.out.println(not+" o puana bu not, kb");*/
+    
+    /*String s1,s2;
+    System.out.println("iki string yollaaa");
+    s1=k.nextLine();
+    s2=k.nextLine();
+    if(s1.equals(s2)){
+        System.out.println("hobaaaa stringler eşit çıktı rıza baba");
+    }else{
+        System.out.println("stringler farklı, ne büyük başarı");
+    }*/
+       
+}
+    
+}
+
+
+package vizecalisma;
+import java.util.Random;
+import java.util.Scanner;
+public class Vizecalisma {
+public static void main(String[] args) {
+    Scanner k=new Scanner(System.in);
+    
+    
+    /*//Klavyeden girilen 30 sayı içerisinde en büyük, en küçüğünü bulan ve sayıların ortalamasını hesaplayan Java kodunu yazınız.
+    
+    int t=0;
+    int enb=Integer.MIN_VALUE;
+    int enk=Integer.MAX_VALUE;
+    
+    for(int i=0; i<3; i++){
+        int sayi=k.nextInt();
+        t+=sayi;
+        if(sayi>enb){
+            enb=sayi;
+        }if(sayi<enk){
+            enk=sayi;
+        }
+    }
+    System.out.println("enb: "+enb+" enk: "+enk+" toplam: "+t+" ort: "+(double)t/3);*/
+    
+    /*//Klavyeden girilen iki String ifadede aynı indiste yer alan aynı harfleri yeni bir String'e atayan kodu yazınız.
+    
+    System.out.println("lütfen 2 adet string giriniz: ");
+    String s1=k.nextLine();
+    String s2=k.nextLine();
+    
+    String yeni=" ";
+    
+    for(int i=0; i<s1.length() && i<s2.length(); i++){
+        if(s1.charAt(i)==s2.charAt(i)){
+            yeni+=s1.charAt(i);
+        }
+    }System.out.println(yeni);*/
+    
+    /*//2, 4, 8, 10, 14, 16, 20, 22… ifadesinin ilk 10 teriminin toplamını hesaplayan kodu yazınız.
+    
+    int t=0;
+    int ilk=2;
+    
+    for(int i=0; i<10; i++){
+        t=t+ilk;
+        if(i%2==0){
+            ilk=ilk+2;
+        }else{
+            ilk=ilk+4;
+        }
+    }
+    System.out.println("toplam: "+t);*/
+    
+   /*//Sayının asal olup olmadığını, asal değilse en küçük hangi sayıya bölündüğünü bulan kodu yazınız.
+   
+    System.out.println("lütfen bir sayı giriniz: ");
+    int sayi=k.nextInt();
+    int bolen=0;
+    
+    for (int i = 2; i < sayi; i++) {
+        if(sayi%i==0){
+            bolen=i;
+            break;
+        }
+    }
+    if(bolen==0){
+        System.out.println("sayı asaldır");
+    }else{
+        System.out.println("sayı asal değildir "+bolen+" e bölünür");
+    }*/
+    
+    /*//String içerisinde yer alan küçük harf ve büyük harf sayısını hesaplayınız. Küçük harfleri yeni bir stringe ekleyiniz.
+    
+String s="hjkdHDNJX";
+String yeni=" ";
+
+int bharf=0;
+int kharf=0;
+
+    for (int i = 0; i < s.length(); i++) {
+        char c=s.charAt(i);
+        
+        if(c>='A' && c<='Z'){
+            bharf++;
+        }else if(c>='a' && c<='z'){
+            kharf++;
+            yeni=yeni+c;
+        }
+    }
+    System.out.println("bharf: "+bharf+" kharf: "+kharf);
+    System.out.println(" "+yeni);*/
+    
+
+   /*Toplama, çıkarma, çarpma ve bölme işlemlerini gerçekleştiren bir
+Java programı yazınız. Girdileriniz karakter (toplama için ‘+’, çıkarma için ‘-’,
+çarpma için ‘*’, bölme için ‘/’) ve iki sayıdan oluşacaktır. (iç içe if ifadesini
+kullanınız.)
+Programınız şunları yapmalıdır:
+1. Sıfıra karşı bölünmeyi kontrol etmeli.
+2. Her sembolün özelliğine ilişkin işlem gerçekleştirmeli.
+3. Sonucu yazdırmalıdır.
+Örnek bir program çıktısı:
+Bir işlem sembolü gir ( +, -, *, / ): *
+İki sayı giriniz: 4 25
+İşlem sonucu: 100.*/
+    
+    /*System.out.println("bir karakter ve iki adet sayı giriniz: ");
+    char c=k.next().charAt(0);
+    int a=k.nextInt();
+    int b=k.nextInt();
+    int sonuc=0;
+    
+    if(c=='+'){
+        sonuc=a+b;
+        System.out.println("sonuç: "+sonuc);
+    }if(c=='-'){
+        sonuc=a-b;
+        System.out.println("sonuç: "+sonuc);
+    }if(c=='*'){
+        sonuc=a*b;
+        System.out.println("sonuç: "+sonuc);
+    }if(c=='/'){
+        if(b==0){
+            System.out.println("sıfıra bölme hatası!");
+            return;
+        }
+        sonuc=a/b;
+        System.out.println("sonuç: "+sonuc);
+    }*/
+    
+    
+/*//Bilgisayara ayrı ayrı 3 tam sayı girdiğinizde, bunların en küçüğünü bulan ve yazdıran bir Java programı
+
+    System.out.println("lütfen 3 adet tamsayı giriniz: ");
+    int a=k.nextInt();
+    int b=k.nextInt();
+    int c=k.nextInt();
+    
+    int enk=a;
+    if(b<enk){
+        enk=b;
+        System.out.println("enk: "+enk);
+    }else if(c<enk){
+        enk=c;
+        System.out.println("enk: "+enk);
+    }*/
+    
+    
+    /*//Bir şirkette çalışan elemanın alacağı günlük ücret sattığı ürün miktarına göre belirlenmektedir.
+//Günlük satış miktarı 30’dan az ise, 300 TL’lik sabit ücrete satılan ürün başına 50 TL’lik prim eklenerek günlük ücret belirlenecektir.
+//Günlük satış miktarı 30 ya da daha fazla ise bu durumda günlük sabit ücret 400 TL alınarak 
+//satılan ürün başına da ilk 30 ürün için 50 TL, 30’u aşan kısım için de 60 TL prim verilerek günlük ücret belirlenecektir.
+//Bir satıcının günlük satış miktarı bilgisayara girildiğinde satıcının alacağı günlük ücreti hesaplayan bir Java programı yazınız.
+
+    System.out.println("günlük satış miktarını giriniz: ");
+    int satis=k.nextInt();
+    
+    int ucret=0;
+    
+    if(satis<30){
+        ucret=300+(satis*50);
+        System.out.println("ücret: "+ucret);
+    }else if (satis>=30){
+        int ilk30=30*50; 
+        ucret=400+ilk30+(satis-30)*60;
+        System.out.println("ücret: "+ucret);
+    }*/
+
+    
+/*//Bilgisayara negatif olmayan bir sayı girildiğinde bu sayının karekökünü hesaplayan, 
+    //negatif bir sayı girildiğinde ise kullanıcıyı uyaran bir Java programı yazınız.
+    
+    System.out.println("lütfen pozitif bir sayı giriniz: ");
+    int a=k.nextInt();
+    
+    if(a<=0){
+        System.out.println("hata! lütfen pozitif bir sayı giriniz");
+    }else{
+     double karekok=Math.sqrt(a);
+        System.out.println("sayının karekökü: "+karekok);}*/
+    
+    
+    
+    /*//iki stringin eşit olup olmadığını bulan pr
+    
+    System.out.println("lütfen iki string giriniz: ");
+    String s1=k.nextLine();
+    String s2=k.nextLine();
+    
+    if(s1.equals(s2))
+        System.out.println("stringler eşit");
+    else
+        System.out.println("stringler eşit değil");*/
+    
+/*//rastgele sayılar üretip ayrıca kullanıcının girdiği min ve max değerleri arasında bir rastgele sayı oluşturan
+    Random rnd = new Random();
+int rastgele1 = rnd.nextInt(51); //0 ile 50 arasında
+int rastgele2 = (int)(Math.random() * 50 + 1); //1 ile 50 arasında
+double rastgele3 = rnd.nextDouble();
+System.out.println(rastgele1+", "+rastgele2+", "+rastgele3);
+
+System.out.println("Max icin bir sayi girin");
+int max=k.nextInt();
+System.out.println("Min icin bir sayi girin");
+int min=k.nextInt();
+int rastgele5 = rnd.nextInt((max - min) + 1) + min; //max ve min arasında üretir
+System.out.println(min+" ile "+max+" arasinda üretilen sayi: "+rastgele5);*/
+    
+//4-Kullanıcının alfabeden tek bir karakter girmesini gerektiren bir Java programı yazınız. 
+//Kullanıcı girişine bağlı olarak Sesli Harf veya Ünsüz Harf yazdırın. 
+//Kullanıcı girişi bir harf değilse (a ile z veya A ile Z arasında) ya da > 1 uzunluğunda bir dize ise, bir hata mesajı yazdırın.
+        /*System.out.print("Bir karakter giriniz: ");
+        String giris = k.nextLine();
+
+        // Uzunluk kontrolü
+        if (giris.length() != 1) {
+            System.out.println("HATA: Tek bir karakter girmelisiniz!");
+            return;
+        }
+
+        char ch = giris.charAt(0);
+
+        // Harf mi? (a-z veya A-Z)
+        if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))) {
+            System.out.println("HATA: Harf girmelisiniz!");
+            return;
+        }
+
+        // Sesli harf kontrolü
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+            ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {
+
+            System.out.println("Sesli Harf");
+        } else {
+            System.out.println("Ünsüz Harf");
+        }
+    }
+}*/
+    
+    /*//2-Kullanıcıdan bir sayı alan ve 1 ile 7 arasında bir tam sayı üreten bir Java programı yazın. Haftanın gününün adını görüntüler.
+    
+System.out.print("Input number: ");
+int day = k.nextInt();
+System.out.println(getDayName(day));
+
+}
+// Get the name for the Week
+public static String getDayName(int day) {
+String dayName = "";
+switch (day) {
+case 1: dayName = "Monday"; break;
+case 2: dayName = "Tuesday"; break;
+case 3: dayName = "Wednesday"; break;
+case 4: dayName = "Thursday"; break;
+case 5: dayName = "Friday"; break;
+case 6: dayName = "Saturday"; break;
+case 7: dayName = "Sunday"; break;
+default:dayName = "Invalid day range";
+}
+return dayName;
+}
+}*/
+    
+    /*//1-Kullanıcıdan üç sayıyı alan ve en büyük sayıyı yazdıran bir Java programı yazınız.
+    System.out.println("lütfen 3 adet sayı giriniz: ");
+    int a=k.nextInt();
+    int b=k.nextInt();
+    int c=k.nextInt();
+    int enb=a;
+    
+    if(b>enb){
+        enb=b;
+    }else if(c>enb){
+        enb=c;
+    }
+    System.out.println("enb: "+enb);*/
+    
+    /*//fibonacci
+    int a=0, b=1, n=15, c=0, i=2;
+    System.out.println(a+" "+b);
+    while(i<=n){
+        c=a+b;
+        a=b;
+        b=c;
+        i++;
+        System.out.println(" "+c);
+    }*/
+    
+/*int sayi1=17, sayi2=25, i=2, obeb=5;
+while(i<=sayi1) {
+if(sayi1==0 && sayi2%i==0){
+obeb = i;
+}
+i++;
+}
+System.out.println(obeb);*/
+    
+    /*int f=41;
+    int c=(f-32)*5/9;
+    System.out.println("c: "+c);*/
+    
+    /*int x = 1, y = 1;
+for (int z = 1; z <= 6; z++) {
+if ((x++ > 3) && (y++ > 2)) { //z1 2 2, z2 3 3, z3 4 4, z4 5 2, z5 6 3, z6 7 4
+x++;                         //5, 6, 7, 8 x=8 önce sol taraf koşullarına bakılır sonra sağ tarafa geçilir
+y += 5;                      //8, 9
+--y;                         //7, 8 y=8
+}
+}
+System.out.println(x + " " + y);*/
+    
+    /*System.out.println("saat kaç: ");
+    double saat=k.nextDouble();
+    if(saat<12){
+        System.out.println("günaydın");
+    }else if(saat>=12 && saat<18){
+        System.out.println("iyi günler");
+    }else if(saat>=18 && saat<22){
+        System.out.println("iyi akşamlar");
+    }else {
+        System.out.println("iyi geceler");
+    }*/
+    
+    /*//bir string karakteri klavyeden girildi 10 dan küçükse kısa cümle değilse değil 
+    
+    System.out.println("bir string gir: ");
+    String s=k.nextLine();
+    int uzunluk=s.length();
+    
+    if(uzunluk<10){
+        System.out.println("kısa bi cümle");
+    }else{
+        System.out.println("kısa cümle değil");
+    }*/
+    
+    /*//tanımlanan stringin kaç harften oluştuğunu tahmın etmece
+    
+    String s="bilgisayar mühendisliği";
+    System.out.println("kaç karakter olduğunu tahmin ediniz: ");
+    int tahmin=k.nextInt();
+    
+    if(s.length()==tahmin){
+        System.out.println("tebrikler");
+    }else{
+        System.out.println("dıt dıt dıt");
+    }*/
+    
+   /* //yetişkin/cocuk/bebek
+    System.out.println("lütfen yasınızı giriniz: ");
+    int yas=k.nextInt();
+    if(yas>17){
+        System.out.println("yetişkin");
+    }else if(yas>5){
+        System.out.println("cocuk");
+    }else{
+        System.out.println("bebek");
+    }*/
+    
+    /*//2-9 Üç tam sayıyı okuyan ve sayıları tersten yazdıran bir Java programı
+    System.out.println("lütfen 3 tamsayı giriniz: ");
+    int a=k.nextInt();
+    int b=k.nextInt();
+    int c=k.nextInt();
+    System.out.println("tersten okunduğunda: "+c+" "+b+" "+a+" ");*/
+    
+    /*//klavyeden girilen 2 sayıdan en büyüğünü gösteren alg
+    
+    System.out.println("lütfen iki sayı giriniz: ");
+    int a=k.nextInt();
+    int b=k.nextInt();
+    int enb=0;
+    
+    if(a>b){
+        enb=a;
+    }else{
+        enb=b;
+    }
+    System.out.println("enb: "+enb);*/
+    
+    /*//20 den 50 ye kadar olan sayıların toplamını bulan pr
+    
+    int t=0;
+    for (int i = 20; i < 50; i++) {
+        t=t+i;
+    }
+    System.out.println("toplam: "+t);*/
+    
+    /*//kullanıcının girdiği 4 sayının ortalamasını hesaplayıp yazdıran pr
+    
+    System.out.println("lütfen 4 sayı giriniz: ");
+    int a=k.nextInt();
+    int b=k.nextInt();
+    int c=k.nextInt();
+    int d=k.nextInt();
+    
+    int t=0;
+    int ort=(a+b+c+d)/4;
+    System.out.println("ort: "+ort);*/
+    
+    /*int kargo=30;
+    double tutar=0;
+    System.out.println("sepet tutarını giriniz: ");
+    double sepet=k.nextDouble();
+    
+    if(sepet>=250){
+    sepet=(sepet*0.9);
+    tutar=sepet;
+            
+}else if (sepet>=150){
+        tutar=sepet;
+}else if (sepet<150){
+    tutar=sepet+kargo;
+}
+    System.out.println("sepet tutarınız: "+tutar);*/
+    
+    /*System.out.println("doğum tarihini giriniz: ");
+    int d=k.nextInt();
+    
+    int yil=2025;
+    int yas=yil-d;
+    System.out.println("yaşınız: "+yas);
+    
+    if(yas<18){
+        System.out.println("ergin değilsiniz..");
+    }else{
+        System.out.println("erginsiniz");
+    }*/
+    
+    /*int sayi=7638;
+    int toplam=0;
+    
+    int binler=(sayi/1000);
+    int yuzler=(sayi/100)%10;
+    int onlar=(sayi/10)%10;
+    int birler=sayi%10;
+    
+    toplam=toplam+binler+yuzler+onlar+birler;
+    System.out.println("basamak değerleri toplamı: "+toplam);*/
+    
+    /*Scanner k=new Scanner (System.in);
+    System.out.println("lütfen iki adet sayı giriniz: ");
+    int a=k.nextInt();
+    int b=k.nextInt();
+    
+    while(a!=b){
+        if(a>b){
+            a=a-b;
+        }else{
+            b=b-a;
+        }
+    }
+    System.out.println(a);*/
+    
+    /*Scanner k=new Scanner(System.in);
+    System.out.println("lütfen iki adet kelime giriniz: ");
+    String s=k.nextLine();
+    String m=k.nextLine();
+    
+    String sonuc=" ";
+    
+    for(int i=0; i<s.length() && i<m.length(); i++){
+            if(s.charAt(i)==m.charAt(i)){
+                sonuc=sonuc+s.charAt(i);
+            }
+        }
+    System.out.println("sonuc: "+sonuc);*/
+    
+    /*Scanner k=new Scanner(System.in);
+    System.out.println("lütfen bir sayı giriniz: ");
+    int sayi=k.nextInt();
+    
+    if(sayi>2000 || sayi<1000){
+        System.out.println("sayi 1000 ile 2000 arasında olmalı!");
+        return;
+    }
+    
+    int binler=sayi/1000;
+    int yuzler=(sayi/100)%10;
+    int onlar=(sayi/10)%10;
+    int birler=sayi%10;
+    
+    int toplam=0;
+    toplam=binler+yuzler+onlar+birler;
+    double ort=(double) toplam/4;
+    System.out.println("ort: "+ort);*/
+    
+    /*int sayi=2;
+    int toplam=0;
+    for(int i=0; i<3; i++){
+        toplam=toplam+sayi;
+        sayi=sayi*2;
+    }
+    double ort=(double)toplam/3;
+    System.out.println("ort: "+ort);*/
+}
+    
+}

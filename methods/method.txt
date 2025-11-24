@@ -1,0 +1,1639 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class AsalSayilariBul {
+    public static void main(String[] args) {
+        String dosyaAdi = "ali.txt";
+        String hedefDosyaAdi = "C:\\Users\\Hp\\Documents\\ASAL.DAT";
+        asalSayilariBul(dosyaAdi, hedefDosyaAdi);
+    }
+
+    public static void asalSayilariBul(String dosyaAdi, String hedefDosyaAdi) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(dosyaAdi));
+             BufferedWriter writer = new BufferedWriter(new FileWriter(hedefDosyaAdi))) {
+String satir;
+            while ((satir = reader.readLine()) != null) {
+                if (isNumeric(satir)) {
+                    int sayi = Integer.parseInt(satir);
+                    if (isAsal(sayi)) {
+                        writer.write(satir);
+                        writer.newLine();
+                    }
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+private static boolean isNumeric(String str) {
+        return str.matches("-?\\d+");
+    }
+
+    private static boolean isAsal(int sayi) {
+        if (sayi < 2) {
+            return false;
+        }
+
+        for (int i = 2; i <= Math.sqrt(sayi); i++) {
+            if (sayi % i == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+/*//arkadaş sayılar=kendileri hariç pozitif tam bölenleri birbirine eşitse arkadaş sayı
+ int sayi1=220;
+ int sayi2=284;
+ int toplam1=0;
+ int toplam2=0;
+ for(int i=1; i<sayi1; i++){
+     if(sayi1%i==0){
+         toplam1=toplam1+i;
+     }
+ }
+ for(int j=1; j<sayi2; j++){
+     if(sayi2%j==0){
+         toplam2=toplam2+j;
+     }
+ }
+ if(sayi1==toplam2 && sayi2==toplam1){
+     System.out.println("bu iki sayı bff");
+ }else{
+     System.out.println("bff'nt :((((((((((");
+ }*/
+ 
+ /*//sayı bulma, dizi
+ int [] sayilar=new int [] {1,2,5,7,9,0};
+ int sayibul=6;
+ boolean varMi=false;
+ 
+ for(int sayi:sayilar){
+     if(sayi==sayibul){
+         varMi=true;
+         break;
+     }
+ }
+ if(varMi){
+     System.out.println("sayi mevcuttur");
+ }else{
+     System.out.println("sayi mevcut değildir");
+ }*/
+ 
+ /*//metotlar, kodu bi kere yaz istediğin zaman çağır
+ //yukarıdaki örneği yapıştır
+
+ sayiBulmaca();//metodu çağımak için metodun ismini main e yazıp main ile çağırmak şart, yoksa kod çalışmaz
+ }//main de bi metottur, main metodunu kapat ki yeni metod yazabil
+
+public static void sayiBulmaca(){
+int [] sayilar=new int [] {1,2,5,7,9,0};
+ int sayibul=6;
+ boolean varMi=false;
+ 
+ for(int sayi:sayilar){
+     if(sayi==sayibul){
+         varMi=true;
+         break;
+     }
+ }
+ if(varMi){
+     System.out.println("sayi mevcuttur");
+ }else{
+     System.out.println("sayi mevcut değildir");
+ }*/
+
+ //hesap makinesi, classlar
+ //main fonk şimdi kullanmıyoruz, // ekle
+ //}
+ 
+   /*public int Topla(int sayi1, int sayi2){
+       return sayi1+sayi2;
+   } 
+   public int Cikar(int sayi1, int sayi2){
+       return sayi1-sayi2;
+   }
+   public int Carp(int sayi1, int sayi2){
+       return sayi1*sayi2;
+   }
+   public int Bol(int sayi1, int sayi2){
+       return sayi1/sayi2;
+   }
+   
+   public class Main{
+       public static void main(String[] args){
+           Btkakademi dortislem=new Btkakademi();
+           int sonuc=dortislem.Topla(3, 4);
+           System.out.println(sonuc);
+       }
+   }
+
+/*//asal sayı hesaplama
+ int sayi=-6;
+ int kalan=sayi%2;
+    //System.out.println(kalan);
+    boolean asalmi=true;
+    if(sayi==1){
+        System.out.println("sayı asal değil");
+        return;
+    }
+    if(sayi<2){
+        System.out.println("geçersiz sayı");
+        return;
+    }
+    for(int i=2; i<sayi; i++){
+        if(sayi%i==0){
+            asalmi=false;
+        }
+    }
+if(asalmi){
+    System.out.println("sayı asaldır");
+}else{
+    System.out.println("sayı asal değildir");}*/
+
+/*package aalgo2;
+class SINAV{
+    public void vize(){
+        System.out.println("vize sınanvı önemlidir");
+        FINAL(); //PRİVATE OLD İÇİN SADECE İÇERİDNE ERİŞİLEBİLDİ
+    }
+    private void FINAL(){
+        System.out.println("finalden en az 50 alınmalıdır");
+    }
+}
+public class aalgo2 { //ana class
+    public SINAV mayis_ayi=new SINAV();//kompozisyon
+public static void main(String[] args) {
+        aalgo2 x=new aalgo2();
+        x.mayis_ayi.vize(); //cvize metoduna erişim yapabilir
+        
+    }
+    
+}*/
+
+/* chatgpt
+class SINAV {
+    public void vize() {
+        System.out.println("vize sınavı önemlidir");
+        this.FINAL(); // FINAL() metodu, SINAV sınıfı içerisinde çağrılıyor.
+    }
+    
+    private void FINAL() {
+        System.out.println("finalden en az 50 alınmalıdır");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        SINAV mayis_ayi = new SINAV();
+        mayis_ayi.vize(); // SINAV sınıfındaki vize() metoduna erişim sağlanıyor.
+    }
+}*/
+
+/*package deneme;
+class Bitki{
+    public Bitki(){ //class ile aynı isimlidir
+        System.out.println("bitki constructırı çalışır");
+        su_ister();
+    }
+    private void su_ister(){ //private method
+        System.out.println("bitki su ister");
+    }
+    public class DENEME{ //ana  class
+        public Bitki papatya=new Bitki();
+        devamı var yetiştiremedim
+    }
+}*/
+
+/*package deneme;
+class hayvan{
+    public hayvan(){
+        System.out.println("hayvan classı içindeyiz");}}
+class evcil_hayvan{
+    hayvan kedi=new hayvan(); //kompozisyon
+    public evcil_hayvan(){
+        System.out.println("evcil hayvan classı içindeyiz");}}
+class ev_hayvani{
+    evcil_hayvan kopek=new evcil_hayvan();
+    public ev_hayvani(){
+        System.out.println("ev hayvanı clası içindeyiz");}}
+public class DENEME{ //ana class
+    ev_hayvani karaabas=new ev_hayvani(); //kompozisyon
+    public static void main(String [] args){
+        DENEME KANGAL_KOPEK=new DENEME();}}*/
+
+package deneme;
+
+class Hayvan {
+    public Hayvan() {
+        System.out.println("Hayvan sınıfı içindeyiz");
+        
+    }
+}
+
+class EvcilHayvan {
+    Hayvan kedi = new Hayvan(); // kompozisyon
+
+    public EvcilHayvan() {
+        System.out.println("EvcilHayvan sınıfı içindeyiz");
+    }
+}
+
+class EvHayvani {
+    EvcilHayvan kopek = new EvcilHayvan();
+
+    public EvHayvani() {
+        System.out.println("EvHayvani sınıfı içindeyiz");
+    }
+}
+
+public class Deneme {
+    EvHayvani karaabas = new EvHayvani(); // kompozisyon
+
+    public static void main(String[] args) {
+        Deneme kangalKopek = new Deneme();
+    }
+}
+
+//klavyeden girilen ve kendilerine prmtr olarak gelen bu sayının cift basamaklarını ve tek basamaklarını toplayark ekrana yazan metot
+ 
+/*Scanner k=new Scanner (System.in);
+    System.out.print("sayı giriniz");
+    int n = in.nextInt;
+    System.out.print("çift basamakların toplamı");
+    System.out.println(cifttopla(n));
+    System.out.print("tek basamakların toplamı");
+    System.out.println(tektopla(n));
+}
+public static int cifttopla(int n){
+    int cifttoplam=0;
+    while(n>0){
+        int digit=n%10;
+        if(digit%2==0)
+            cifttoplam+=digit;
+        n/=10;
+    }
+    return(cifttoplam);
+}
+public static int tektopla(int n){
+    int tektoplam=0;
+    while(n>0){
+        int digit=n%10;
+        if(digit%2!=0)
+            tektoplam+=digit;
+        n/=10;
+    }
+    return(tektoplam);*/
+
+//1-10 arasında 10 elemanlı rastgele sayılardan oluşan dizioluştur() metodunu,
+//kendisine prmtr gelen dizi ve boyut ile bir dizinin elemanlarını ekrana yazan diziyaz() metodunu ve oluşturulan diziyi 
+//elemanlarının tek-çift durumuna göre 2 ayrı diziye ayıran tekciftayir() metodunu (bu metot kendi içinde diziyaz() mwtodunu cağırarak oluşturulan tek ve çift dizilerini ekrana yazacaktır) yazınız.
+
+/*int [] dizim=diziolustur();
+int a=dizim.length;
+    System.out.println("olusturuln dizi: ");
+    diziyaz(dizim,a);
+}
+public static int[] diziolustur(){
+    int [] sample =new int[10];
+    for(int i=0;i<10;i++)
+        sample[i]=(int)(Math.random()*10)+1;
+    return sample;
+}
+public static void diziyaz(int a[], int b){
+    for(int i=0; i<b; i++){
+        System.out.println(a[i]+"");
+    }
+    System.out.println("");
+}
+public static void tekciftayir(int a[], int b){
+    int[] sample=a;
+    int evenSize=0;
+    int oddSize=0;
+    for(int i=0;i<b;i++){
+        if(sample[i]%2==0)
+            evenSize++;
+        else
+            oddSize++;
+    }
+    int[] ciftarray=new int[evenSize];
+    int[] tekarray=new int [oddSize];
+    int j=0, k=0;
+    for(int i=0;i<b;i++){
+        if(sample[i]%2==0)
+            ciftarray[j++]=sample[i];
+        else
+            tekarray[k++]=sample[i];
+    }
+    System.out.println("cift dizi elemanları: ");
+    diziyaz(ciftarray, evenSize);
+    System.out.println("tek dizi elemanşarı: ");
+    diziyaz(tekarray,oddSize);*/
+
+//binary olarak girilen sayının decimal karşılığını bulan ve bu degeri geri döndüren metot
+
+/*Scanner k=new Scanner (System.in);
+    System.out.println("lütfen binary sayı gir");
+    String ikiliString=k.nextLine(); //binary sayıyı decimale cevirme
+    int onluDeger=ikiliyiOnluCevir(ikiliString);
+    System.out.println("Onlu deger: "+onluDeger);
+}
+public static int ikiliyiOnluCevir(String ikiliString){
+    int onluDeger=0;
+    int uzunluk=ikiliString.length();
+    for(int i=0;i<uzunluk;i++){
+        char basamak=ikiliString.charAt(i);
+        int us=uzunluk-1-i;
+        if(basamak=='1'){
+            onluDeger+=Math.pow(2, us);
+        } else if(basamak!='0'){
+            System.out.println("geçersiz binary sayı girdin");
+            System.exit(1);
+        }
+    }
+    return onluDeger;*/
+
+//kullanıcının girdiği metinde yine kullanıcının girmiş oldugu harfi arayarak sayısını ekrana getiren metot
+    
+    /*public static int harfBul(String c, char h){
+        int sayac=0;
+        for(int i=0; i<c.length();i++){
+            if(c.charAt(i)==h)
+                sayac++;
+        }
+        return sayac;
+    }
+    public static void main (String [] args){
+        Scanner k=new Scanner (System.in);
+        System.out.println("bir metin giriniz: ");
+        String metin=k.nextLine();
+        System.out.println("aranacak harfi giriniz: ");
+        char harf=k.next().charAt(0);
+        int sonuc=harfBul(metin,harf);
+        System.out.println("metindeki "+harf+" harfi sayısı= "+sonuc);*/
+    
+    //kullanıcının girdiği string ifadeyi tersten ekrana yazan metot
+      
+    /*public static String tersCevir(String k){
+        String sonuc="";
+        for(int i=k.length()-1;i>=0;i--){
+            sonuc+=k.charAt(i);
+        }
+        return sonuc;
+}
+    public static void main (String [] args){
+        Scanner k=new Scanner (System.in);
+        System.out.println("bir kelime giriniz");
+        String kelime=k.next();
+        String tersten=tersCevir(kelime);
+        System.out.println("kelimenin tersten hali:\n"+tersten);*/
+
+ 
+public class A { //brm matrisi bulan metot
+public static void brmtrs (int a[][]){
+       // for(int i=0; i<3; i++){
+            //for(int j=0; j<3; j++){
+            if(a[0][2]==1 && a[1][1]==1 && a[2][0]==1){
+             //  else if (a[0][1]==0 %% a[0][2]==0 %% a[1][0]==0 %% a[1][2]==0 %% a[2][0]==0 %% a[2][1]==0){
+               System.out.println("matrisimiz birim matristir.");
+            }
+                else if(a[0][0]==1 && a[1][1]==1 && a[2][2]==1){
+                    System.out.println("birim matristir");
+                }
+                else{
+                    System.out.println("üzgünüm, matrisimiz maalesef birim matris değildir.");
+                //}
+            //}
+        }
+    }
+
+public static void main(String []args){
+int a[][]={{1,2,3},{4,5,6},{7,8,9}};
+brmtrs(a);}
+}
+
+
+public class JavaApplication112 {
+    public static void bul(String kelime){
+        for(int i=0; i<kelime.length(); i++)
+            if (Character.isDigit(kelime.charAt(i)))
+                System.out.print(kelime.charAt(i));
+   
+    }
+public static void main(String[] args) {
+        bul("ali8 veli4 osman0");
+    }
+}
+
+/*package javaapplication139;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter; //metin.txt dosyasına karakter sayısı 3 olanları yazan metod
+import java.util.Scanner;
+
+public class JavaApplication139 {
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+package javaapplication139; //ikiye bölünenleri geri döndüren metot (return)
+public class JavaApplication139 {
+public static int [] A(int a[]){
+    int []b =new int [a.length];
+    int k=0;
+    for(int i=0; i<a.length; i++){
+        if(a[i]%2==0){
+            b[k]=a[i];
+            k++;
+        }
+    }return b;
+}
+public static void main(String[] args) {
+int a[]={0,3,5,7,6,4,2};
+A(a);
+    System.out.println(A(a));
+}
+}
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ //kensinine prmtr olarak gelen dizideki çift sayıları bulan metod (sayaçsız)
+
+import java.util.Scanner;
+
+                          //
+public class JavaApplication139 {
+    public static void çiftbul (){
+        Scanner k=new Scanner (System.in);
+        int sayac=0;
+    
+        for (int i=0; i<5; i++){
+            int sayı=k.nextInt();
+            if(sayı%2==0){
+                sayac+=sayı;
+              //  System.out.println(" ");
+            }if(sayı<0){
+                break;
+            }
+        }System.out.println("top: "+sayac);
+    
+    }
+    
+public static void main(String[] args) {
+    çiftbul();
+       
+    }
+    
+}
+
+
+public class JavaApplication33 {
+public static void main(String[] args) {
+    
+   int [] dizi ={15,21,35,36,80,90,101,2008,2001,205};
+   int y = enbciftbul(dizi);
+        System.out.println(y);
+}
+    public static int enbciftbul(int []dizi){
+        int enb;
+        enb = dizi[0];
+        for (int i = 0; i < 10; i++) {
+         if(dizi[i]%2==0 && enb <dizi[i]){
+             enb = dizi[i];}   
+        }return enb;
+   }
+    
+}
+
+
+public class JavaApplication35 {
+public static int enbçsıra(int[] sayı){
+        int index=0;
+        int enb = sayı[0];
+        for(int i=0;i<sayı.length;i++){
+            if(sayı[i]%2==0 && sayı[i]>enb){
+                enb = sayı[i];
+            }
+        }
+        for(int j=0;j<sayı.length;j++){
+            if(sayı[j]==enb){
+                break;
+            }
+            index += 1;
+        }
+        return index;
+    }
+
+    public static void main(String[] args) {
+        int[] say = {10,2,4,5,568,7,992,8,117,98};
+        System.out.println(enbçsıra(say));
+                
+    }
+    }
+    
+
+class tamsayi{
+    int sayi;
+    public tamsayi(){
+        sayi=1;
+    }
+    tamsayi(int s){
+        sayi=s;
+    }
+    boolean ciftmi(){
+        if(sayi%2==0) return true;
+        else return false;
+    }
+    boolean tekmi(){
+        if(sayi%2!=0) return true;
+        else return false;
+    }
+    boolean asalmi(){
+        for (int i=2; i<=sayi/2; i++){
+            if(sayi%i==0) return false;
+        }
+        return true;
+    }
+}
+public class JavaApplication42 {
+public static void main(String[] args) {
+    tamsayi t;
+    t=new tamsayi(5);
+    System.out.println(t.sayi);
+    tamsayi t1=new tamsayi();
+     
+    }
+    
+}
+
+
+public class JavaApplication43 {
+ public static void main(String[] args) {
+     
+        System.out.println("Hello World");
+        Polinom polinom = new Polinom(3, new int[]{5,0,2,1});
+         }
+}
+class Polinom{
+    private int derece;
+    public Polinom(int derece){
+        this.derece = derece;
+        String polinom="";
+        for(int i=derece; 0 < i; i--){
+            if(i!=1){
+                polinom+="x^" + i + " + ";
+            }else{
+                 polinom+="x + ";
+            }
+        }
+        polinom+="1";
+        System.out.println(polinom);
+    }
+    
+    public Polinom(int derece, int[] katsayilar){
+        this.derece = derece;
+        String polinom="";
+        for(int i=derece; 0 < i; i--){
+             if(i!=1){
+                 if(katsayilar[katsayilar.length-1-i]!=0){
+                      polinom+=katsayilar[katsayilar.length-1-i]+"x^" + i + " + ";
+                 }
+            }else{
+                 polinom+=katsayilar[katsayilar.length-1-i]+"x + ";
+            }
+        }
+        polinom+=katsayilar[katsayilar.length-1];
+        System.out.println(polinom);
+    }
+    
+    public int getDerece(){
+        return derece;
+    }
+}
+
+
+import java.util.Scanner;
+public class JavaApplication44 {
+ public static void main(String[] args) {
+ Scanner k = new Scanner (System.in);
+        int [] dizi = new int [6];
+        int [] dizi2 = new int [6];
+         for (int i=0; i<dizi.length; i++) {
+            System.out.println("Diziye veri alalım.");
+            dizi[i]=k.nextInt();
+           }
+         for (int i=0; i<dizi2.length; i++) {
+            System.out.println("Şimdi de 2. diziye veri alalım.");
+            dizi2[i]=k.nextInt();
+           }
+         System.out.println(karsilastir(dizi,dizi2));
+        
+               
+    }
+    public static int[] karsilastir (int[] dizi,int[] dizi2) {
+        int ortak=0;
+        for(int i=0;i<dizi.length;i++){
+            if(dizi[i]==dizi2[i])
+                System.out.println("ortak eleman "+ dizi[i]);
+            ortak++;
+                }
+        System.out.println("ortak eleman sayımız"+ortak);
+        return dizi;
+}}
+    
+    
+
+
+public class JavaApplication82 {
+    public static boolean asal(int x, int t){ 
+        if(t>=(int)Math.sqrt(x)) return true; 
+        if(x%t==0) return false;
+        return asal(x,++t);
+    }
+    public static void asal_bul (int a[]){
+    for (int i=0; i<a.length; i++)
+        if(asal (a[i],2)==true) System.out.println(a[i]+ "sayısı asaldır");}
+public static void main (String [] args) {
+    int a[]={1,4,5,6,23,78,91,101,34};   
+    asal_bul(a);
+    
+    }
+    
+}
+
+
+public class JavaApplication83 {
+    
+    public static int ENB(int a[]){
+        int max=a[0];
+        for(int i=1; i<a.length; i++){
+            if (max<a[i]) max=a[i];
+        }
+        return max;
+    }
+    public static int[] bul(int a[], int b[]){
+        int c[]={ENB(a), ENB(b)};
+        return c;
+    }
+   
+public static void main(String[] args) {
+int a[]={1,2,-12,123,32,43,5342,112};
+int b[]={11,22,-112,12,3,411,542,12};
+        int d[]=new int[2];
+       
+    }
+    
+}
+
+
+public class JavaApplication84 {
+static void cevap_1(int dizi1[], int dizi2[]) {
+        int fark[] = new int[20];
+        for (int i = dizi1.length - 1; i >= 0; i--) {
+        if (dizi1[i] < dizi2[i]) {
+            dizi1[i] = dizi1[i] + 10;
+            dizi1[i - 1]--;
+            }
+         fark[i] = dizi1[i] - dizi2[i];
+  }
+        for (int i = 0; i < dizi1.length; i++) {
+            System.out.print(fark[i] + " ");
+        }
+    }
+    static void cevap_2(int dizi[]) {
+        int enBuyuk = 0;
+       int sayac = 0;
+       for (int i = 0; i < dizi.length; i++) {
+            if (dizi[i] % 2 == 0) {
+                enBuyuk = dizi[i];
+               break;
+            }
+        }
+       for (int i = 0; i < dizi.length; i++) {
+            if (dizi[i] % 2 == 0 && dizi[i] > enBuyuk) {
+                enBuyuk = dizi[i];
+            }
+        }
+        for (int i = 0; i < dizi.length; i++) {
+           if (enBuyuk == dizi[i]) {
+                break;
+            }
+            sayac++;
+        }
+        System.out.println("En Büyük cift sayi " + sayac + ". indistedir");
+    }
+    static void cevap_3(int dizi[]) {
+        for (int i = 1; i < dizi.length - 1; i++) {
+           if (dizi[i] <= dizi[i - 1] && dizi[i] <= dizi[i + 1]) {
+               System.out.print(dizi[i] + " ");
+            }
+       }
+   }
+    static int cevap_4(String ifade) {
+       if (ifade.length() % 3 == 0) {
+           return ifade.length() / 3;
+       }
+       return cevap_4(ifade.substring(0, ifade.length() - 1));
+    }
+   public static void main(String[] args) {
+        int eksilen[] = {9, 9, 7, 5, 4, 9, 1, 7, 5, 4, 9, 1, 7, 5, 4, 9, 1, 7, 5, 4};
+        int cikan[] = {8, 2, 9, 9, 7, 8, 9, 5, 8, 7, 8, 9, 5, 8, 7, 8, 9, 5, 8, 7};
+        int tekCift[] = {12290, 9, 5, 8, 7, 800000, 9, 5, 12, 9998};
+       int minumum[] = {9, 7, 7, 2, 1, 3, 7, 5, 4, 7, 3, 3, 4, 8, 6, 9};
+        cevap_1(eksilen, cikan);
+        System.out.println();
+        cevap_2(tekCift);
+
+        cevap_3(minumum);
+
+        String ifade = "aaaa";
+
+        System.out.println("\n" + cevap_4(ifade));
+
+    }
+
+}
+
+public class Sayilar {
+public void karsilastir(int[] a,int[] b){
+    if(a.length==b.length){
+        for (int i = 0; i < b.length; i++) {
+            if(a[i]==b[i])
+                System.out.println(a[i]);
+        }
+    }
+
+    }
+
+public static void main(String[] args) {
+        Sayilar s = new Sayilar();
+       int[] a ={1,2,3,4};
+       int[] b ={7,2,5,4};
+       s.karsilastir(a, b);
+
+
+}
+
+}
+
+
+public class Soru111 {
+        public static int topla(int a, int b) {
+   return a + b;
+}
+public static void main(String[] args) {
+int sonuc = topla(54, 36);
+System.out.println(sonuc);
+}
+}
+    
+    
+
+
+
+import static java.awt.PageAttributes.MediaType.A;
+import java.util.Arrays;
+import java.util.Scanner;
+public class Sorua {
+ public static void main(String[] args) {
+        
+     
+        Scanner k = new Scanner (System.in);
+            int a = 0;
+        int [] dizi = new int [a];
+        int [] dizi2 = new int [a];
+         for (int i=0; i<dizi.length; i++) {
+            System.out.println("Diziye veri giriniz");
+            dizi[i]=k.nextInt();
+           }
+         for (int i=0; i<dizi2.length; i++) {
+            System.out.println("2. Diziye veri giriniz");
+            dizi2[i]=k.nextInt();
+           }
+         System.out.println(Arrays.toString(karsilastir(dizi,dizi2)));
+        
+               
+    }
+    public static int[] karsilastir (int[] dizi,int[] dizi2) {
+        int ortak=0;
+        for(int i=0;i<dizi.length;i++){
+            if(dizi[i]==dizi2[i])
+                System.out.println("a ları göster "+ dizi[i]);
+            ortak++;
+                }
+        System.out.println("A ları göster"+ortak);
+        return dizi;
+}}
+    
+    
+
+public class javaAplication30 {
+    
+    public static void yaz(int [] a){
+        for(int i=1;i<a.length-1;i++){
+            if(a[i]<=a[i-1]&&a[i]<=a[i+1]) System.out.println(a[i]);
+        }
+    }
+    public static void main(String[] args){
+        int []liste={9,7,7,2,1,3,7,5,4,7,3,3,4,8,6,9};
+        yaz(liste);
+        
+    }
+    
+}
+
+
+abstract class Sekil{
+    double boyut1;
+    double boyut2;
+    Sekil(double a, double b){
+        boyut1= a;
+        boyut2= b;
+    }
+   
+    abstract double alan();}
+class Dikdortgen extends Sekil{
+    Dikdortgen(double a, double b){
+        super(a,b);
+        
+    }
+    double alan (){
+        System.out.println("üçgenin alanı");
+        return boyut1 * boyut2/2;
+    }
+}
+public class soyutuyg2 {
+public static void main(String[] args) {
+ Dikdortgen r= new Dikdortgen(9,5);
+ucgen t = new ucgen (10,8);
+sekil ref;
+
+    }
+    
+}
+
+
+/*şöyle bişi de var
+
+package soyutsinifarayuz;
+class Ucgen {
+
+    Ucgen(int i, int i0) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+    
+}
+
+public class sr3 {
+    
+    public static void yaz(int [] a){
+        for(int i=1;i<a.length-1;i++){
+            if(a[i]<=a[i-1]&&a[i]<=a[i+1]) System.out.println(a[i]);
+        }
+    }
+    public static void main(String[] args){
+        int []liste={9,7,7,2,1,3,7,5,4,7,3,3,4,8,6,9};
+        yaz(liste);
+        
+    }
+    
+}
+
+public class sr4 {
+    public int sira(int [] a){
+        int çt=0,eb=a[0];
+       
+        for(int i=1;i<a.length-1;i++){
+                           
+                if(eb<a[i+1]) {  
+                    eb=a[i+1];
+                                                                   
+            }
+                            
+        }
+        for(int i=0;i<a.length;i++){
+            if(eb==a[i])çt=i;
+        }
+        return çt;
+    }
+    public static void main(String[] args){
+        sr4 b=new sr4();
+        int [] a={1,5,4,200,10,25,4,44,66,80};
+        int c=b.sira(a);
+        System.out.println(c);
+        
+    }
+    
+}
+
+public class sru4 {
+    public int sira(int [] a){
+        int çt=0,eb=0;
+       
+        for(int i=0;i<a.length-1;i++){
+                           
+                if(a[i]>a[i+1]) {  
+                    if(a[i]%2==0) çt=i;
+            }
+                else {if(a[i+1]%2==0)çt=i+1;}
+        }
+        return çt;
+    }
+    public static void main(String[] args){
+        sr4 b=new sr4();
+        int [] a={1,5,4,10,25,4,44};
+        int c=b.sira(a);
+        System.out.println(c);
+        
+    }
+    
+}
+
+
+
+//kendisine parameter olarak gelen tek boyutlu string dizisi içindeki rakam ile başlayanları ekrana yazan metot
+//ali, veli, 1osman, 2ayse, 3gul...
+public class strdekirakamiyaz {
+    public static void GOSTER(String s[]){
+        for(int i=0; i<s.length; i++){
+            if(s[i].charAt(0)>='1' && s[i].charAt(0)<='9')
+                System.out.println(s[i]);
+        }
+    }
+
+   public static void main(String[] args) {
+       String s[]={"ali","veli","1osman","2ayse","23gul","bilgi"};
+       GOSTER(s);
+       int x=10;{
+       if(x=2){
+           System.out.println("sayı 2 ye eşit değildir");
+    }
+    
+}}
+}
+
+package metot.ac;
+
+import java.util.Scanner;
+
+public class MetotAc {
+//public static void main(String[] args) {
+
+/*//1- Kullanıcıdan Tc numarasını girmesini isteyip numarayı string bir şelilde alın , ve bu string tc numarasını 
+//boolean tcKimlikDogrulama() methoduyla geçerli olup olmadığini kontrol edin . Method içerisinde tc numarasının rakamları int bir dizide tutlacak
+//main methodu ile birlikte yazın.
+//
+//koşullar
+//	1- Tc kimlik no 11 tane tam sayıdan oluşmalıdır
+//	2- Tc de aşağıdaki şart sağlanmalıdır
+//
+//( ilk 5 tek sayının toplamı * 7 + ilk 4 cift sayının toplamı *9 ) mod 10 = TC nin 10.hanesindeki sayıya eşit olmalı
+//	3- (Tc nin ilk 10 hanesindeki sayıların toplamı) % mod 10 = 11. hanedeki sayıya eşit olmalı
+
+
+
+    public static boolean tcKimlikDogrulama(String tc) {
+        // 11 hane kontrolü
+        if (tc.length() != 11) {
+            return false;
+        }
+        
+        int[] digits = new int[11];
+        // Her karakterin rakam olup olmadığını kontrol edip diziye aktaralım.
+        for (int i = 0; i < 11; i++) {
+            char ch = tc.charAt(i);
+            if (!Character.isDigit(ch)) {
+                return false;
+            }
+            digits[i] = ch - '0';
+        }
+        
+        // Koşul 2:
+        // İlk 5 tek hanenin toplamı (indis: 0,2,4,6,8) ve
+        // İlk 4 çift hanenin toplamı (indis: 1,3,5,7) kullanılıyor.
+        int oddSum = digits[0] + digits[2] + digits[4] + digits[6] + digits[8];
+        int evenSum = digits[1] + digits[3] + digits[5] + digits[7];
+        int digit10 = ((oddSum * 7) + (evenSum * 9)) % 10;
+        if (digit10 != digits[9]) {
+            return false;
+        }
+        
+        // Koşul 3:
+        // İlk 10 hanenin toplamı mod 10, 11. haneye eşit olmalıdır.
+        int sumFirst10 = 0;
+        for (int i = 0; i < 10; i++) {
+            sumFirst10 += digits[i];
+        }
+        if (sumFirst10 % 10 != digits[10]) {
+            return false;
+        }
+        
+        return true;
+    }
+    
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("TC Kimlik Numarası giriniz: ");
+        String tc = scanner.nextLine();
+        
+        if (tcKimlikDogrulama(tc)) {
+            System.out.println("TC Kimlik numarası geçerlidir.");
+        } else {
+            System.out.println("TC Kimlik numarası geçersizdir.");
+        }
+        
+        scanner.close();
+    }
+}*/
+    
+
+
+/*//2- Kendisine parametre olarak  int dizi şeklinde gelen 3 tane tam sayıda, 1.sayi ile 3. sayının  ortalaması ortadaki sayidan; 
+//	büyükse "right"
+//	küçükse "left"
+//	eşitse 	"true"
+//donduren methodu ve main methodunu birlikte yaz
+
+
+
+    public static String compareAverage(int[] numbers) {
+        if (numbers == null || numbers.length != 3) {
+            throw new IllegalArgumentException("Dizi 3 elemandan oluşmalıdır.");
+        }
+        
+        // İlk ve üçüncü sayının ortalaması
+        int average = (numbers[0] + numbers[2]) / 2;
+        
+        if (average > numbers[1]) {
+            return "right";
+        } else if (average < numbers[1]) {
+            return "left";
+        } else {
+            return "true";
+        }
+    }
+    
+    public static void main(String[] args) {
+        int[] numbers = {10, 8, 6}; // Örnek dizi
+        String result = compareAverage(numbers);
+        System.out.println("Sonuç: " + result);
+    }
+}*/
+    
+
+
+
+/*//3- Kendisine parametre olarak sayinin karekökünü hesaplayan methodun kodunu yazınız, eğer sayı tamkare değilse kendisinden küçük olan ilk tamkarenin değerini döndürecek.
+//
+//NOT: özel hazır fonksiyon kullanmak yasak
+//örn = eğer sayi 25 ise cevabın 5 dönmesi lazım
+//örn = eğer sayi 37 ise kendisinden kucuk en buyuk tamkare 36 o yüzden method 6 döndürmeli
+
+
+
+    public static int integerSquareRoot(int number) {
+        if (number < 0) {
+            throw new IllegalArgumentException("Negatif sayı için karekök hesaplanamaz.");
+        }
+        if (number == 0) {
+            return 0;
+        }
+        
+        int i = 1;
+        // i*i <= number olduğu sürece i artırılır.
+        while (i * i <= number) {
+            i++;
+        }
+        // Döngüden çıkınca i*i > number olduğundan, i-1'in karesi en yakın tam kare olur.
+        return i - 1;
+    }
+    
+    public static void main(String[] args) {
+        int num1 = 25; // Tam kare örneği: karekök 5
+        int num2 = 37; // Tam kare değil: 36 en yakın tam kare, karekök 6
+        System.out.println("Karekök (" + num1 + "): " + integerSquareRoot(num1));
+        System.out.println("Karekök (" + num2 + "): " + integerSquareRoot(num2));
+    }
+}*/
+    
+
+//4- Kendisine parametre olarak gelen NxM lik bir matrisi tek boyutlu bir diziye dönüştüren ve bu diziyi döndüren  methodun  kodunu yazınız. 
+//örn {1,2,3}
+//    {4,5,6}      {1,2,3,4,5,6} şeklinde dönmeli
+    
+
+
+
+    public static int[] flattenMatrix(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) {
+            return new int[0];
+        }
+        
+        int rows = matrix.length;
+        int cols = matrix[0].length;  // Varsayım: tüm satırlar aynı uzunlukta.
+        int[] flatArray = new int[rows * cols];
+        int index = 0;
+        
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                flatArray[index++] = matrix[i][j];
+            }
+        }
+        return flatArray;
+    }
+    
+    public static void main(String[] args) {
+        int[][] matrix = {
+            {1, 2, 3},
+            {4, 5, 6}
+        };
+        
+        int[] flatArray = flattenMatrix(matrix);
+        System.out.print("Tek boyutlu dizi: ");
+        for (int num : flatArray) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+}
+    
+
+
+package parametre;
+
+import java.util.Scanner;
+
+public class Parametre {
+    //public static void main(String [] args){
+        /*public static int[]sinav(String[]dizi){
+
+    int [] alan=new int [2];
+
+    int x=0;
+    int y=0;
+    int uzun =x[].length();
+    for (int i = 0; i <dizi.length; i++) {
+
+        for (int j = 0; j <dizi[i].length(); j++) {
+                x=i;
+
+                y=j;}    
+    }
+
+    alan[0]=x;
+    alan[1]=y;
+    return alan;*/
+
+        //kendisine parametre olarak verilen 2 sayıdan büyük olanını ekrana yazan metot
+       //Scanner k=new Scanner (System.in);
+       /*System.out.println("lütfen 2 sayı giriniz");
+       double a=k.nextDouble();
+       double b=k.nextDouble();
+        System.out.println("büyük sayı:"+Buyuk(a,b));
+}
+    public static double Buyuk(double a, double b){
+        if(a>b){
+            return a;
+        }else{
+            return b;
+        }*/
+       
+//Kullanıcıdan iki sayı alın ve toplam, fark, çarpma ve bölme işlemlerinden birini kullanıcının seçmesini isteyin. 
+//Girilen sayılara seçilen işlemi uygulayın.
+/*System.out.println("lütfen 2 sayı giriniz");
+double a=k.nextDouble();
+double b=k.nextDouble();
+System.out.println("lütfen yapmak istediğiniz işlemi seçin(T(toplam)-F(fark)-C(çarpma)-B(bölme)");
+String isaret=k.next();
+        System.out.println("sonuç:"+Sonuc(a,b,isaret));
+    }
+
+    private static double Sonuc(double a, double b, String isaret) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    if(isaret.equals("C")){
+        return a*b;
+    }else if(isaret.equals("B")){
+        return a/b;
+    }else if(isaret.equals("T")){
+        return a+b;
+    }else if(isaret.equals("F"){
+        if(a-b>0){
+        return a-b;
+    }else{
+            return b-a;}
+        }else{
+        return 0;
+    }
+    }
+}*/
+
+/*
+System.out.println("İki Sayı ile Dört İşlem");
+	
+	System.out.print("Sayı 1: ");
+	double sayi1 = girdi.nextInt();
+	
+	System.out.print("Sayı 2: ");
+	double sayi2 = girdi.nextInt();
+	
+	System.out.print("Yapılacak İşlemi Girin (T (toplam) - F (fark) - C (çarpma) - B (bölme)): ");
+	String islemTuru = girdi.next();
+
+	System.out.println("Sonuç: "+Sonuc(sayi1, sayi2, islemTuru));
+	
+}
+
+public static double Sonuc(double sayi1, double sayi2, String islemTuru) {
+	if(islemTuru.equals("T")) {
+		return sayi1+sayi2;
+	} else if(islemTuru.equals("F")) {
+		if(sayi1-sayi2 > 0) {
+			return sayi1-sayi2;
+		} else {
+			return sayi2-sayi1;
+		}
+	} else if(islemTuru.equals("C")) {
+		return sayi1*sayi2;
+	} else if(islemTuru.equals("B")) {
+		return sayi1/sayi2;
+	} else {
+		return 0;
+	}
+}}*/
+
+
+/*//kendisine prtmr olarak gelen tek boyutlu sayısal dizi içindeki 
+//negatif sayıların toplamını geri döndüren rekürsif
+public static void main(String [] args){
+    Scanner k=new Scanner (System.in);
+    int dizi[]=new int [4];
+    for(int i=0;i<dizi.length;i++)
+        dizi[i]=k.nextInt();
+int sonuc=dizii();
+}
+public static int []dizii(int []a){
+    for(int i=0;i<a.length;i++){
+        if(a[i]<0){
+            System.out.println(a[i]);
+        }else{
+            return a;
+        }
+}return a;
+}}*/
+    
+//kendisine prtmr olarak gelen tek bytl string dizisinde en uzun stringi ve indisini bulan metod
+ //return olursa, geri döndür   
+    //en uzun striingi ve stringin kaçıncı eleman olduğunu
+/*public static String [] bul(String []s){
+    int elmn=s.length;
+    int enuzun=s[0].length();
+    int indis=0;
+    int sayac=0; //aynı uzunluktaki stringten 2 tane var
+    for(int i=1;i<elmn;i++){
+        if(s[i].length()>enuzun){
+            enuzun=s[i].length();
+        indis=i;
+        sayac++;
+    } }
+    //System.out.println("en uzun string:"+s[indis]+"\nboyu:"+enuzun); 
+    System.out.println((sayac+1)+"adet aynı uzunlukta string vardır"); //i=1 dediğimiz için sayac 1 fazla başladı o yüzden -1 yazdık
+    String geri[]=new String [2];
+    geri[0]=s[indis];
+    geri[1]=Integer.toString(indis);
+    return geri;
+}
+public static void main(String []args){
+String s[]={"ali","mehmet","merve","rahman"};
+//bul(s);
+//System.out.println(bul(s));
+String dondu[]=new String[2];
+dondu=bul(s);
+    System.out.println("en uzun string:"+dondu[0]);
+    System.out.println("yeri:"+dondu[1]);
+}
+}*/
+    
+/*//kndsn prmtr olarak gelen 2 boyutlu sayısal dizi içindeki 
+//en büyük elemanı, yerini (satır ve sütununu) numarasını geri döndüren metot
+    public static int []dizi(int [][]a){
+        int satir=a.length;
+        int sutun=a[0].length;
+        int msatir=0,msutun=0;
+        int enbuyuk=a[0][0];
+        for(int i=0;i<satir;i++)
+            for(int j=0;j<sutun;j++)
+                if(a[i][j]>enbuyuk){
+                    enbuyuk=a[i][j];
+                    msatir=i;
+                    msutun=j;
+                }
+        int deger[]={enbuyuk,msatir,msutun};
+        return deger;
+    }
+public static void main (String []args){
+    int a[][]={{1,53,-83,9},{54,7,-10,2},{6,3,75,-125}};
+    int as[]=new int [3];
+    as=dizi(a);
+    System.out.println(as[0]+" "+as[1]+" "+as[2]);
+}
+}*/
+ 
+/*//algo1 final sorusu
+//kndsn prmtr olarak gelen strinteki boşlukları silip stringi geri döndüren rekürsif mtd
+    public static String bul(String a){
+        return a;
+    }
+    public static void main(String[] args) {
+        String a="merve hjfkn uıjdksl uhdıjslak";
+        System.out.println(a.replace(" ",""));
+      }}*/
+    
+/*//kndsn prmtr olarak gelen string dizisindeki en uzun stringi ve boyunu bulup ekrn yzn mtd
+    public static String[] bul(String s[]){
+int e=s.length;
+int boy=s[0].length();
+int indis=0;
+int sayac=0;
+for(int i=1;i<e;i++){
+    if(s[i].length()>boy){//= koyunca en sondakini yazar ve sayacı -2 yapmalıyız
+                           //= koymayınca ilk gördüğü en uzunu yazar ve sayac -1 yapılmalı
+        indis=i;
+        sayac++;
+    boy=s[i].length();
+    }}
+        //System.out.println("en uzun string:"+s[indis]+"\nen uzun stringin boyu:"+boy);
+//geri döndüren metod yazmak için
+//return s[indis]; //kendisine prmtr olark gln string dizisi içindeki en uzun stringi bulup geri döndüren mtd
+        System.out.println((sayac-1)+" kadar en uzun string vardır"); 
+//en uzun stringi ve bu stringin kaçıncı elmn da geri döndrn mtd
+String geri[]=new String [2];//sayac da ekledik
+geri[0]=s[indis];
+geri[1]=Integer.toString(indis);
+return geri;
+    }
+    public static void main(String[] args) {
+        String s[]={"merve","timur","hüseyin","muhammed","nafiye","ömer","abdurrahman","abdülrezzak"};
+        String dondu[]=new String [2];
+        dondu=bul(s);
+        System.out.println(dondu[0]);
+        System.out.println(dondu[1]);
+    }
+}*/
+    
+/*//kndsn prmtr olrk gln 2 bytl sayısal dizi içiindeki enb sayıyı, yeriini(sat,sut) yazan mtd   
+public static int [] buyuk_bul(int [][]a){
+    int satir=a.length;
+    int sutun=a[0].length;
+    int enb=a[0][0];
+    int msatir=0;
+    int msutun=0;
+    for(int i=0;i<satir;i++)
+        for(int j=0;j<sutun;j++)
+            if(enb<=a[i][j]){
+                enb=a[i][j];
+                msatir=i;
+                msutun=j;}
+    int deger[]={enb,msatir,msutun}; //msatir,msutun yerine satir,sutun yazınca matrisin kaça kaç old yazıyo
+                                     //msatir,msutun yazınca enb nin hangi satır,dütunda old yazıyo
+    return deger;
+}
+    public static void main(String[] args) {
+        int [][]a={{-7,45,81,2},{23,-45,89,65},{13,34,7,-25}};
+        int deger[]=new int [3];
+        deger=buyuk_bul(a);
+        System.out.println("enb:"+deger[0]+"\nsatır:"+deger[1]+"\nsütun:"+deger[2]);
+    }}*/
+    
+//kndsn prmtr olrk gelen tek bytl string dizisi içindeki en uzun karaktere shp stringi bulan rcrsv mtd
+    public static void main(String[] args) {
+        String s[]={"merve","timur","malatya","elazığ"};
+        String t=bul(s,s[0].length(),0);
+        System.out.println("en uzun string:"+t);
+    } 
+public static String kelime=""; //kelime yi global şkld tanımladık
+public static String bul(String s[], int enuzun, int i){
+if(i>=s.length)
+return kelime;
+if(enuzun<=s[i].length()){
+kelime=s[i];
+enuzun=s[i].length();
+return bul(s,enuzun,++i);}
+else
+return bul(s,enuzun,++i);
+}}
+  
+
+package patika; //adını ve soyadını 10 kere yazdıran rekürsif metot
+public class Patika {
+public static void main(String args[]) {
+    isimsoyisim("merve","timur");
+    }
+    static void isimsoyisim(String isim,String soyisim)
+    {
+        for(int i=0;i<10;i++)
+        System.out.println("isim ve soyisim: "+(isim+" "+soyisim));
+        int a = 20, b = 10;
+if ((a < b) && (b++ < 25)){
+    System.out.println(a);
+}else{
+    System.out.print(a);
+}
+System.out.println(b);
+int points=6;
+switch(points)
+{
+  case 6: ;
+  case 7: System.out.println("Java");break;
+  case 8: ;
+  case 9: System.out.println("101");break;
+  case 10: System.out.println("Patika"); break;
+  default: System.out.println("Dev");
+}
+        }
+}
+
+package rekursifmetotlar;
+import java.util.Scanner;
+public class Rekursifmetotlar{
+    /*public static int faktoriyel(int n){
+        if(n==0) return 1;
+        else return n*faktoriyel (n-1);
+    }
+    static int ushesapla(int sayi,int us){
+        if(us==0) return 1;
+        else return sayi*ushesapla (sayi,us-1);
+        
+    }
+    static void yaz (String mesaj,int kez){
+        if(kez==0) return;
+        else{
+            System.out.println(mesaj);
+            yaz(mesaj,kez-1);
+            
+        }
+    }
+    static int rakamtopla(int sayi){
+        if(sayi>=0 && sayi<10)
+            return sayi;
+        else
+            return sayi%10+rakamtopla(sayi/10);
+    }
+    public static void main (String [] args){
+        System.out.println(faktoriyel (5));
+        System.out.println(5+"^"+3+"");
+        yaz("ilhan",6);
+        System.out.println(rakamtopla(15382));*/
+    
+    
+//        public static void main (String [] args){
+//            Scanner k=new Scanner(System.in);
+            /*//n>0 için t=1+2+3+..+n toplamını özyineleme tekniği ile bulut. topla(n) static bir metottur
+            System.out.println("lütfen pozitif bi ts giriniz");
+            int a=k.nextInt();
+            if(a<0){
+                System.out.println("hatalı sayı girdiniz");
+            }else{
+                int t=topla(a);
+                System.out.println(a+"sayının toplamı="+t);
+            }
+        }
+
+    private static int topla(int a) {
+        //throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    if(a==1)
+        return 1;
+    else
+        return a+topla(a-1);*/
+            
+            /*//faktöriyel
+            System.out.println("lütfen pozitif bi ts giriniz");
+            int a=k.nextInt();
+            if(a<=0){
+                System.out.println("hatalı sayı girdiniz");
+            }else{
+                int faktor=faktoriyel(a);
+                System.out.println(a+"!="+faktor);
+            }}
+        static int faktoriyel (int a){
+            if(a==0)
+                return 1;
+            else
+                return a*faktoriyel(a-1);*/
+            
+            //verilen sayı dizisini küçükten büyüğe hızlı sıralama
+//            int a[]=new int [99];
+//            System.out.println("n değerini giriniz");
+//            int n=k.nextInt();
+//            System.out.println("dizinin elemanlarını giriniz");
+//            for(int i=0;i<a.length;i++)
+//                a[i]=k.nextInt();
+//            sirala(a,0,n-1);
+//            System.out.println("sıralı dizi:");
+//            for (int i=0;i<n;i++)
+//                System.out.println(a[i]);
+//            
+//            
+//        }
+//public static int sirala (int a[],int sol,int sag){
+//    
+//}}
+
+//public static int Faktoriyel(int sayi)
+//    {
+//        if (sayi >= 1)
+//            return sayi * Faktoriyel(sayi - 1);
+//        else
+//            return 1;
+//    }
+//    
+//    public static void main(String[] args) {
+//        Scanner reader = new Scanner(System.in);
+//        System.out.print("Bir Sayı Girin:");
+// 
+//        int num = reader.nextInt();
+// 
+//        System.out.println("Sayısının Faktöriyeli = "+Faktoriyel(num));
+//    } 
+//}
+ 
+   /* public static void main(String[] args) {
+int num, prime ;
+        Scanner scanner=new Scanner(System.in);
+        System.out.print("Pozitif bir sayi giriniz : ");
+        num= scanner.nextInt();
+        prime=isPrime(num,num/2);
+        if (prime==1){
+            System.out.println(num+" sayisi asaldir");
+        }else {
+            System.out.println(num+" sayisi asal değildir");}}
+    private static int isPrime(int num, int i) {
+        if (i==1){
+            return 1;}
+        else{
+            if (num%i==0){
+                return 0;}
+            else return isPrime(num,i-1);}}}*/
+    
+/*//adını 10 defa yazdrn rekürsif mtd
+    public static void yaz(int t){
+    if(t<0)
+        System.exit(1);
+    else
+        System.out.println("merve timur");
+    }
+    public static void main(String[] args) {
+        yaz(10);
+    }}*/
+    
+//kndsn prmtr olarak gelen sayısal dzi içinde 5 sayısının olup olmdğn bulan rkrsf mtd
+    public static int bul(int a[], int i, int sayac){
+        if(i>=a.length)
+            return sayac;
+        else
+        if(a[i]==100)
+            sayac++;
+        return bul(a,++i,sayac);}
+    public static void main(String[] args) {
+        int a[]={23,5,100,-12,9};
+        int adet=bul(a,0,0);
+        System.out.println("dizisinde "+adet+" adet 100 vardır");
+    }}

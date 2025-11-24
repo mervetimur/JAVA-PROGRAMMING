@@ -1,0 +1,444 @@
+package baglilisteler;
+
+class dugum{
+    int icerik;
+    dugum ileri;
+    
+    public dugum(int icerik){
+        this.icerik=icerik;
+        ileri=null;
+    }
+}
+
+public class Baglilisteler {
+public static void main(String[] args) {
+        dugum d1=new dugum(5);
+        dugum d2=new dugum(6);
+        dugum d3=new dugum(8);
+        d1.ileri=d2;
+        d2.ileri=d3;
+        dugum tmp=d1;
+        while(tmp!=null){
+            System.out.println(tmp.icerik);
+            tmp=tmp.ileri;
+        }
+    }
+    
+}
+
+ package tekyonludaireselbagliliste;
+public class TekYonluDaireselBagliListe {
+    public Dugum bas;
+    public static class Dugum{
+        int veri;
+        Dugum sonraki;
+        Dugum (int veri){
+            this.veri=veri;
+            sonraki=null;
+        } //düğümler farklı sınıflarda da tanımlanabilir
+    }
+    public TekYonluDaireselBagliListe(){
+        //veri ekleme ve silme işlemleri yapılacak yer
+         bas=null;
+    }
+    public void ekle(int veri){
+    Dugum yeniDugum = new Dugum(veri);
+    if(bas==null){
+        bas=yeniDugum;
+        yeniDugum.sonraki=bas;
+    }
+    else{
+        Dugum gecici=bas;
+        while(gecici.sonraki!=bas){
+            gecici=gecici.sonraki;
+        }
+    gecici.sonraki=yeniDugum;
+    yeniDugum.sonraki=bas;
+}}
+    public void sil(int veri){
+        if(bas==null){
+            System.out.println("liste boş");
+        return;
+    }
+    if(bas.veri==veri){
+        Dugum sonDugum=bas;
+        while(sonDugum.sonraki!=bas){
+            sonDugum=sonDugum.sonraki;
+        }
+        bas=bas.sonraki;
+        sonDugum.sonraki=bas;
+    }
+    else{
+        Dugum gecici=bas;
+        while(gecici.sonraki!=bas){
+            if(gecici.sonraki.veri==veri){
+                gecici.sonraki=gecici.sonraki.sonraki;
+                return;
+            }
+            gecici=gecici.sonraki;
+        }
+    }
+        System.out.println("veri bulunamadı");
+    }
+    public void listeYazdır(){
+        if(bas==null){
+            System.out.println("liste boş");
+            return;
+        }
+        Dugum gecici=bas;
+        while(gecici.sonraki!=bas){
+            System.out.println(gecici.veri+"-->");
+            gecici=gecici.sonraki;
+        }
+        System.out.println("");
+    }
+public static void main(String[] args) {
+     TekYonluDaireselBagliListe liste=new TekYonluDaireselBagliListe();
+
+             liste.ekle(1);
+             liste.ekle(2);
+             liste.ekle(3);
+             liste.ekle(4);
+             liste.ekle(5);
+             System.out.println("dairesel bağlı liste");
+             liste.listeYazdır();
+             
+    }
+}
+
+package veriyapilari;
+
+import java.util.Scanner;
+
+//public class Veriyapilari {
+    /*int boyut;
+    String[] elemanlar;
+    int indis;
+    public Veriyapilari(int boyut){
+        this.boyut=boyut;
+        this.elemanlar=new String(boyut);
+        this.indis=0;
+    }
+    public void Ekle(String kelime){
+        if(this.indis<this.boyut){
+            this.elemanlar[this.indis]=kelime;
+            indis++;
+        }
+        else{
+            System.out.println("dizi dolu");
+        }
+    }
+    public int arama(String aranan){
+            for (int index = 0; index < this.indis; index++) {
+                if(elemanlar[index].equals(aranan)){
+                    return index;
+                }
+            }
+            return -1;
+        }
+    public void guncelle(String silinecek, String kelime){
+        int i=arama(silinecek);
+        if(i!=-1){
+            this.elemanlar[i]=kelime;
+        }else{
+            System.out.println("güncellenecek kelime bulunamadı");
+        }
+        
+    }
+    public void yazdır(){
+        if(this.indis<=0){
+            System.out.println("dizi boş");
+        }else{
+            System.out.println("");
+            for (int i = 0; i < indis; i++) {
+                System.out.print(elemanlar[i]+"");
+            }
+            System.out.println("j");
+        }
+    }
+public static void main(String[] args) {
+       Veriyapilari dizi=new Veriyapilari(6);
+       Scanner k=new Scanner(System.in);
+       int secim=0;
+       do{
+           System.out.println("********");
+           System.out.println("1. ekle");
+           System.out.println("2. sil");
+           System.out.println("3. güncelle");
+           System.out.println("4. ekrana yaz");
+           System.out.println("5. ara");
+           System.out.println("8. çıkış");
+           System.out.println("seçim yap");
+           secim=k.nextInt();
+           String kelime;
+           switch(secim){
+               case 1:
+                   kelime=k.nextLine();
+                   dizi.Ekle(kelime);//sil metodunu yap
+                   break;
+               case 3:
+                   dizi.yazdır();
+                   kelime=k.nextLine();
+                   System.out.println("ikinci kelimeyi giriniz");
+                   String gk=k.nextLine();
+                   dizi.guncelle(kelime, gk);
+                   break;
+               case 4:
+                   dizi.yazdır();
+                   break;
+               case 5:
+                   System.out.println("aranan kelime");
+                   kelime=k.nextLine();
+                   System.out.println(dizi.arama(kelime));
+                   break;
+               case 8:
+                   System.out.println("çıkış yapılıyor");
+                   secim=8;
+                   break;
+           }
+       }
+       while(secim!=8);
+    }   
+}*/
+
+/* yarım kaldı
+private String LastName;
+private String FirstName;
+private int oge;
+public Veriyapilari (String LastName, String FirstName){
+    this.FirstName=FirstName;
+    this.LastName=LastName;
+    this.oge=oge;
+ 
+}
+public void DisplayVeriyapilari(){
+    
+}
+    public static void main(String[] args) {
+        private veriyapilari veriyapilari[]; int nElemans;
+        private*/
+    
+    
+/*//lab2 uyg1
+    
+    int subcalc1(int [] v1){                              //kaç kere çalışır? toplam maliyet?
+        int sum=0;                                        //1
+        for (int i = 0; i <v1.length; i++) {              //{1,n+1,n}=2n+2
+            sum=sum+v1[i]*v1[i];                          //n
+        }
+        return sum;                                       //1
+    }                                                     //toplam maliyet=3n+4
+    int subcalc2(int [] v2){
+        int sum=0;                                        //1
+        for (int i = 0; i < v2.length; i++) {             //{1,n+1,n}=2n+2
+            for (int j = 0; j < i; j++) {                 //{1,n+1,n}*n=2n^2+2n
+                sum=sum+v2[i]*v2[j];                      //n*n=n^2
+            }
+        }
+        return sum;                                       //1
+    }                                                     //toplam maliyet=3n^2+4n+4
+    int calc(int [] v){
+        return subcalc1(v)+subcalc2(v);                   //1. metot+2. metot=(3n+4)+(3n^2+4n+4)=3n^2+7n+8
+    }                                                     //O(n^2)
+    public static void main(String[] args) {
+        int [] dizi={1,2,3};
+        Veriyapilari obj=new Veriyapilari();
+        System.out.println(obj.calc(dizi));*/
+        
+    
+    /*int power2(int n){
+        int prod=1;
+        while(prod<n){
+            prod=prod*2;
+        }
+        return prod;
+    }
+    public static void main(String[] args) {
+        Veriyapilari obj=new Veriyapilari();
+        System.out.println(obj.power2(10)); //ne kadar çalışıyor, big O notasyonu= O(logn)*/
+    
+    
+    /*public static int BruteForce(int []a){
+        int maxTop=0, bas=0, son=0;
+        for (int i = 0; i < a.length-1; i++) {
+            for (int j = 0; j < a.length-1; j++) {
+                int top=0;
+                for (int k = 0; k <= j; k++) {
+                    top += a[k];
+                }
+                if(top>maxTop){
+                    maxTop=top;
+                    bas=i;
+                    son=j;
+                }
+            }
+            
+        }
+        for (int i = bas; i<= son; i++) {
+            System.out.println(a[i]+"+");
+        }
+        System.out.println("");
+        return maxTop;
+    }
+    public static int BruteForceImproved(int []a){
+        int maxTop=0, bas=0, son=0;
+        for (int i = 0; i < a.length; i++) {
+            int top=0;
+            for (int j = i; j <= a.length; j++) {
+                top+=a[j];
+            if(top>maxTop){
+                maxTop=top;
+                bas=i;
+                son=j;   //O(n^2)
+            }}
+        }
+    }
+    public static void main(String[] args) {
+        int[]x={-2,11,-4,13,-5,2};
+        System.out.println(BruteForce(x));   //O(n^3)*/
+    
+    /*//lab3-uyg1
+    
+    int icerik;
+    Veriyapilari ileri;
+    
+    public Veriyapilari(int icerik){
+        this.icerik=icerik;
+        ileri=null;*/
+    
+    
+    //lab4 uyg1
+    public class Stack{
+    int kapasite;
+    int []s;
+    int ust;
+    public Stack (int kapasite) {
+    this.kapasite=kapasite;
+    s=new int[kapasite];
+    
+    ust=-1;
+}
+    boolean dolumu(){
+        if(ust==kapasite-1){
+            return true;
+        }else return false;
+    }
+    boolean bosmu(){
+        return ust==-1;
+    }
+    void push(int x){
+        if(dolumu()){
+            ust=ust+1;
+            s[ust]=x;
+            System.out.println(x);
+        }
+    }
+    int pop(){
+        if(bosmu()){
+            ust=ust-1;
+            System.out.println(ust+1);
+            return s[ust+1];
+        }
+        return -1;
+    }
+        public static void main(String[] args) {
+            int size=5;
+            Stack s=new Stack(size);
+            s.push(4);
+            s.push(7);
+            s.push(77);
+            System.out.println("çıkarma");
+            s.pop();
+            s.pop();
+            
+        }
+    } 
+    
+ 
+    /*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package veriyapilari;
+
+/**
+ *
+ * @author Hp
+ */
+public class Eliste {
+    Veriyapilari bas, son;
+    
+    public Eliste(){
+        
+    bas=null;
+    son=null;
+    
+    }
+    public void basEkle(Veriyapilari yeni){
+        if(son==null){
+            bas=yeni;
+            son=yeni;
+        }else{
+            yeni.ileri=bas;
+            bas=yeni;
+        }
+    }
+    public void sonaEkle(Veriyapilari yeni){
+        if(bas==null){
+            bas=yeni;
+            son=yeni;
+        }else{
+            son.ileri=yeni;
+            son=yeni;
+        }
+    }
+    public Veriyapilari bastanSil(){
+        Veriyapilari tmp=bas;
+        if(bas!=null){
+            bas=bas.ileri;
+        }else{
+            son=null;
+            return null;
+        }
+        return tmp;
+    }
+    public Veriyapilari sondanSil(){
+        Veriyapilari tmp=bas, once=null, silinen=son;
+        while(tmp!=son){
+            once=tmp;
+            tmp=tmp.ileri;
+        }
+        if(once==null){
+            bas=null;
+            son=null;
+            return null;
+        }else{
+            once.ileri=null;
+            son=once;
+            return silinen;
+        }
+    }
+    
+    public Veriyapilari listeAra(int aranan){
+        Veriyapilari tmp=bas;
+        while (tmp!=null){
+            if(tmp.icerik==aranan){
+                return tmp;
+            }else{
+                tmp=tmp.ileri;
+            }}
+            return null;
+        
+    }
+    
+    public String listele(){
+        String s="";
+        Veriyapilari tmp=bas;
+        while(tmp!=null){
+            s=s+tmp.icerik+"-->";
+            tmp=tmp.ileri;
+        }
+    return s;
+}
+}

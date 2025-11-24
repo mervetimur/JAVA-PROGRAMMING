@@ -1,0 +1,326 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class NotOrtalamalari {
+    public static void main(String[] args) {
+        try {
+            File dosya = new File("Notlar.txt");
+            Scanner scanner = new Scanner(dosya);
+
+            while (scanner.hasNextLine()) {
+                String satir = scanner.nextLine();
+                if (satir.startsWith("ders:")) {
+                    String ders = satir.substring(5).trim();
+
+                    if (scanner.hasNextLine()) {
+                        String notlarSatiri = scanner.nextLine();
+                        String[] notlarDizi = notlarSatiri.substring(notlarSatiri.indexOf(":") + 1).trim().split("-");
+
+                        double toplam = 0;
+                        for (String not : notlarDizi) {
+                            toplam += Integer.parseInt(not);
+                        }
+
+                        double ortalama = toplam / notlarDizi.length;
+                        System.out.println(ders + "=" + ortalama);
+                    }
+                }
+            }
+            scanner.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Dosya bulunamadı: " + e.getMessage());
+        }
+    }
+}
+                
+
+
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+public class Soru1 {
+       public static void main( String[] args) throws IOException {
+
+        /*File file = new File("ali.txt");
+        File file3 = new File("sayi.txt");
+        
+           try (PrintWriter tek = new PrintWriter(file3)) {
+               if (!file.exists()) {
+                   file.createNewFile();
+               }
+               Scanner fileReader = new Scanner(file);
+               String isimler1[] = new String[10];
+               int sayilar1[] = new int[10];
+               int i = 0;
+               while (fileReader.hasNext()) {
+                   String satir = fileReader.nextLine();
+                   try {
+                       sayilar1[i] = Integer.parseInt(satir);
+                   } catch (NumberFormatException e) {
+                       isimler1[i] = satir;
+                   } finally {
+                       i++;
+                   }
+               }
+               System.out.println("------------Sayılar-------------");
+               for (int j = 0; j < 5; j++) {
+                   if(sayilar1[j]>0){
+                       System.out.println(sayilar1[j]);
+                       tek.println(sayilar1[j]);
+                   }
+               }  }*/
+        
+    }
+    
+}
+
+
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+public class Soru4 {
+public static void main(String[] args) throws FileNotFoundException {
+        File f=new File("ali.txt");
+        PrintWriter pr=new PrintWriter(f);
+        for(int i=0;i<10;i++){
+          pr.println(i);{
+            pr.close();
+        }
+    }
+    
+}
+}
+
+import java.io.*;
+public class Soru5{
+public static void main(String[] args) throws FileNotFoundException {
+String path = "example.txt";
+File dosya = new File(path);
+if(dosya.exists()) {
+System.out.println("Dosya zaten var");
+System.exit(0);
+}
+else {
+PrintWriter dosyayaz=new PrintWriter(dosya);
+dosyayaz.print("Ali BAL");
+dosyayaz.println(90);
+dosyayaz.print("Ayşe DÖNMEZ");
+dosyayaz.println(60);
+dosyayaz.close();
+}
+}
+}
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class NotOrtalamalari {
+    public static void main(String[] args) {
+        try {
+            File dosya = new File("Notlar.txt");
+            Scanner scanner = new Scanner(dosya);
+
+            while (scanner.hasNextLine()) {
+                String satir = scanner.nextLine();
+                if (satir.startsWith("ders:")) {
+                    String ders = satir.substring(5).trim();
+                    if (scanner.hasNextLine()) {
+                        String notlarSatiri = scanner.nextLine();
+                        String[] notlarDizi = notlarSatiri.substring(notlarSatiri.indexOf(":") + 1).trim().split("-");
+
+                        double toplam = 0;
+                        for (String not : notlarDizi) {
+                            toplam += Integer.parseInt(not);
+                        }
+
+                        double ortalama = toplam / notlarDizi.length;
+                        System.out.println(ders + "=" + ortalama);
+                    }
+                }
+            }
+            scanner.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Dosya bulunamadı: " + e.getMessage());
+        }
+    }
+}
+
+
+package javaapplication144;  //Klavyeden 4 adet tamsayı okuyan ve bu sayıların ortalamasını hesaplayıp ekrana yazdıran bir program yazınız.
+//import java.io.File; import java.io.FileWriter;
+import java.util.Scanner;
+public class yoodevuyg {
+// 1. kod; 
+    public static void main(String[] args) {
+    /*
+       Scanner k=new Scanner (System.in);
+    int sayi, t=0;
+    double ort;
+    for(int i=0; i<4; i++){
+        
+        System.out.println((i+1)+". sayıyı giriniz");
+        sayi=k.nextInt();
+        t+=sayi;
+    }
+    ort=(double)t/4;
+    System.out.println("ortalama="+ort);
+    
+        
+    }
+    
+}*/
+    
+    /*
+//anlamadım
+    public int[][] JavaApplication144(int[][] A, int[][] B) { //Aşağıda verilen metodun içini gönderilen matrislerin toplamını bulacak ve sonuç matrisi döndürecek şekilde doldurunuz:
+                                                       //public int[][] matrisTopla(int[][] A, int[][] B)
+
+        int satirA = A.length;
+        int sutunA = A[0].length;
+        int satirB = B.length;
+        int sutunB = B[0].length;
+
+        //Toplama yapilabilir mi kontrol et.
+        if ((satirA!= satirB) && (sutunA!= sutunB)) {
+            System.out.println("Toplama yapilamaz.");
+            return null;
+        }
+
+        //Sonuc matrisini tanimla
+        int[][] C = new int[satirA][sutunA];
+
+        //toplama islemini yap
+        for (int i = 0; i < satirA; i++) {
+            for (int j = 0; j < sutunA; j++) {
+                C[i][j] = A[i][j] + B[i][j];
+            }
+        }
+
+        //Sonuc matrisi geri dondur
+        return C;
+    }}*/
+    
+/*public static void main(String[] args) {
+      double x, y;
+        Scanner klavye = new Scanner(System.in);
+        System.out.println("Birinci sayiyi giriniz :");
+        x = klavye.nextInt();
+        System.out.println("Ikinci sayiyi giriniz :");
+        y = klavye.nextInt();
+
+        System.out.println("Toplama = " + (x + y));
+        System.out.println("Cikarma = " + (x - y));
+        System.out.println("Carpma = " + (x * y));
+        System.out.println("Bolme = " + (x / y));
+*/
+       /* public void JavaApplication144() {
+        try {
+            Scanner dosyaOku = new Scanner(new File("C:\\ders1.s\\giris.txt"));
+            FileWriter dosyaYaz = new FileWriter("C:\\ders1.s\\cikis.txt");
+
+            while (dosyaOku.hasNext()) {
+                //herbir satirdaki bilgileri oku
+                String isim = dosyaOku.next();
+                String soyisim = dosyaOku.next();
+                int vize = dosyaOku.nextInt();
+                int final_not = dosyaOku.nextInt();
+
+                //ortalamayi hesapla
+                double ort = (double)(vize+final_not) / 2;
+
+                //cikis.txt dosyasina yazilacak satiri olustur
+                String yeniSatir = isim + "\t" + 
+  soyisim + "\t" + 
+  vize + "\t" + 
+  final_not + "\t" + 
+  ort + "\n";
+                dosyaYaz.write(yeniSatir);
+                dosyaYaz.flush();
+              }
+            //dosya nesnelerini kapat
+            dosyaOku.close();
+            dosyaYaz.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+
+    Fall08Midterm2 f = new Fall08Midterm2();
+        f.cevap1();
+        System.out.println(f.faktoriyel(5));
+        f.cevap4();
+
+
+
+}
+  }*/
+    
+
+/*
+Scanner k=new Scanner(System.in);
+//girilen sayının işaretini bulan program
+        System.out.println("lütfen bir sayı giriniz");
+        int a=k.nextInt();
+        if(a==0)
+            System.out.println("sayı 0 ve işareti yoktur");
+        else if (a<0)
+            System.out.println("sayı negatif ve işareti negatif");
+        else
+            System.out.println("sayı pozitif ve işareti pozitif");}}
+*/
+
+/*
+Scanner k=new Scanner(System.in);
+//girilen karakterin a ya da A ya eşit olup olmadığını bulan pro
+System.out.println("bir karakter giriniz");
+char c=k.next().charAt(0); //KARAKTER OKUMA
+if (c=='a' || c=='A')
+            System.out.println("girilen karakterde a ya da A vardır");
+else 
+            System.out.println("girilen karakterde a ya da A yoktur");}}*/
+
+/*Scanner k=new Scanner(System.in); //girilen stringin "ali" ye eşit olup olmadığını bulan pro
+String s=k.next();
+if 
+        //(s.equals ("ali")==true) //stringlerde eşitleme işlemi
+        (s.compareTo("ali")==0) //stringlerde karşşılaştırma-sıralama işlemi
+    
+System.out.println("girilen değer ali'dir");
+else
+            System.out.println("yanlış değer girdiniz");
+*/
+
+/*Scanner k=new Scanner (System.in); //girilen sayıyı text e dönüştüren pro
+        System.out.println("lütfen 7 ile 12 arasında 7 ile 12 de dahil olmak üzere bir sayı giriniz");
+int t=k.nextInt();
+switch (t) {
+    case 1: System.out.println("YEDI"); break;
+    case 2:  System.out.println("SEKIZ"); break;
+    case 3:   System.out.println("DOKUZ"); break;
+    case 4:   System.out.println("ON"); break;
+    case 5: System.out.println("ON BIR"); break;
+    case 6: System.out.println("ON IKI"); break;
+    }
+        System.out.println("yaaaa");
+*/
+
+
+Scanner k=new Scanner (System.in); //girilen karakterin a ile e arasında olup olmadığını bulan pro
+System.out.println("lütfen bir karakter giriniz");
+char c=k.next().charAt(0);
+switch (c){
+    case 'a': System.out.println("karakter a dır"); break;
+    case 'b': System.out.println("karakter b dır"); break;
+    case 'c': System.out.println("karakter c dır"); break;
+    case 'd': System.out.println("karakter d dır"); break;
+    case 'e': System.out.println("karakter e dır"); break;
+    default: System.out.println("karakter a ile e arasında değildir");
+    }}}
+
+
